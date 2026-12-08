@@ -27,3 +27,9 @@ crm/
 
 # Cloudflare CLI login, scoped to this folder (never commit)
 .cloudflare-cli/
+
+# Local assistant notes and memory: private, travel with the folder, never pushed
+CLAUDE.local.md
+.claude/memory/
+.claude/link-memory.ps1
+.claude/settings.local.json
