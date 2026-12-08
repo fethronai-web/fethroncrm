@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fethron CRM — original mark options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14201A;--ink-3:#66736A;--forest:#1F5A2A;--lime:#BFE03C;--cloud:#F5F7F1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cloud);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 28px 80px}
+h1{font:600 2rem Outfit;letter-spacing:-.03em;margin:0}
+.lead{color:var(--ink-3);margin:8px 0 30px;max-width:780px;line-height:1.6}
+.opt{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-bottom:22px}
+.panel{border-radius:26px;background:#fff;padding:30px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  box-shadow:0 20px 40px -28px rgba(20,60,30,.35),0 0 0 1px rgba(20,60,30,.05)}
+.panel.main{align-items:flex-start;justify-content:space-between}
+.panel.dark{background:linear-gradient(160deg,#235F2E,#11321A)}
+.tag{font:600 .74rem Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.tag b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;margin-right:6px}
+.why{font-size:.9rem;color:var(--ink-3);line-height:1.6;margin:0}
+.why b{color:var(--ink)}
+.cap{font:600 .7rem Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.dark .cap{color:#B9D3BE}
+.lock{display:inline-flex;align-items:center;gap:.28em;font-size:var(--s,56px);line-height:1}
+.lock svg{width:1em;height:1em;flex:none;overflow:visible}
+.wm{font-family:Outfit;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
+.dark .wm{color:#fff}
+.crm{font-family:Outfit;font-weight:600;font-size:.34em;letter-spacing:.03em;padding:.34em .62em .3em;border-radius:999px;background:#E9F6B8;color:#2C4A00;transform:translateY(.08em)}
+.dark .crm{background:rgba(191,224,60,.18);color:#DDF28A}
+.row{display:flex;gap:20px;align-items:center}
+.icon{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(160deg,#2F7A3B,#17461F);box-shadow:0 14px 24px -12px rgba(31,90,42,.6),inset 0 1px 0 rgba(255,255,255,.15)}
+.icon svg{width:38px;height:38px;overflow:visible}
+.icon.sm{width:32px;height:32px;border-radius:10px}.icon.sm svg{width:19px;height:19px}
+
+/* ===== Loaders ===== */
+/* A · ribbon draws itself, crossbar follows */
+.anim .ribbon{stroke-dasharray:60;animation:draw 1.7s cubic-bezier(.65,0,.3,1) infinite}
+.anim .bar{stroke-dasharray:18;animation:draw 1.7s cubic-bezier(.65,0,.3,1) infinite;animation-delay:.22s}
+@keyframes draw{0%{stroke-dashoffset:60}50%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* B · leaves sprout from the stem */
+.anim .stem{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.8s cubic-bezier(.34,1.3,.64,1) infinite}
+.anim .leaf{transform-box:fill-box;transform-origin:0% 100%;animation:sprout 1.8s cubic-bezier(.34,1.45,.64,1) infinite}
+.anim .leaf2{animation-delay:.18s}
+@keyframes grow{0%{transform:scaleY(.2);opacity:0}25%,85%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+@keyframes sprout{0%,15%{transform:scale(0)}45%,85%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+/* C · petals turn a quarter and breathe */
+.anim .bloom{transform-box:fill-box;transform-origin:center;animation:turn 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.anim .petal{transform-box:fill-box;transform-origin:center;animation:breathe 1.6s ease-in-out infinite}
+@keyframes turn{0%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}35%{transform:scale(.82)}}
+@media (prefers-reduced-motion:reduce){.anim *{animation:none!important}}
+@media (max-width:900px){.opt{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fethron CRM: 3 original marks</h1>
+  <p class="lead">None of these reuse the parent Fethron "F". Each is a new mark for the CRM, made in the product colours (forest + lime) with soft, rounded geometry for the fluffy theme. The name stays <b>Fethron CRM</b>. Each mark is also its loader: watch the right-hand column.</p>
+
+  <!-- A -->
+  <section class="opt">
+    <div class="panel main">
+      <span class="tag"><b>A</b> Ribbon f · premium & minimal</span>
+      <span class="lock" style="--s:64px"><svg data-mark="A"></svg><span class="wm">Fethron</span><span class="crm">CRM</span></span>
+      <p class="why">A single flowing stroke forms a lowercase <b>f</b>, like a path a student follows, with a lime crossbar. Very clean, so it works at favicon size. Loader: the ribbon <b>draws itself</b>.</p>
+    </div>
+    <div class="panel dark"><span class="lock" style="--s:40px"><svg data-mark="A" data-light></svg><span class="wm">Fethron</span><span class="crm">CRM</span></span><span class="cap">dark</span></div>
+    <div class="panel"><div class="row anim"><span class="lock" style="--s:56px"><svg data-mark="A"></svg></span><span class="icon"><svg data-mark="A" data-light></svg></span><span class="icon sm"><svg data-mark="A" data-light></svg></span></div><span class="cap">loader · app icon</span></div>
+  </section>
+
+  <!-- B -->
+  <section class="opt">
+    <div class="panel main">
+      <span class="tag"><b>B</b> Sprout F · growth</span>
+      <span class="lock" style="--s:64px"><svg data-mark="B"></svg><span class="wm">Fethron</span><span class="crm">CRM</span></span>
+      <p class="why">The <b>F</b> is a stem with two leaves, a school growing (fits the Seed → Bloom plans and the meadow theme). Warm and friendly, but still professional. Loader: the <b>leaves sprout</b> one after another.</p>
+    </div>
+    <div class="panel dark"><span class="lock" style="--s:40px"><svg data-mark="B" data-light></svg><span class="wm">Fethron</span><span class="crm">CRM</span></span><span class="cap">dark</span></div>
+    <div class="panel"><div class="row anim"><span class="lock" style="--s:56px"><svg data-mark="B"></svg></span><span class="icon"><svg data-mark="B" data-light></svg></span><span class="icon sm"><svg data-mark="B" data-light></svg></span></div><span class="cap">loader · app icon</span></div>
+  </section>
+
+  <!-- C -->
+  <section class="opt">
+    <div class="panel main">
+      <span class="tag"><b>C</b> Petal bloom · modern SaaS</span>
+      <span class="lock" style="--s:64px"><svg data-mark="C"></svg><span class="wm">Fethron</span><span class="crm">CRM</span></span>
+      <p class="why">Four soft petals form a flower and a window, standing for the <b>four sides of a school</b>: admissions, fees, academics and parents, all in one place. Abstract and very "SaaS". Loader: the petals <b>turn and breathe</b>.</p>
+    </div>
+    <div class="panel dark"><span class="lock" style="--s:40px"><svg data-mark="C" data-light></svg><span class="wm">Fethron</span><span class="crm">CRM</span></span><span class="cap">dark</span></div>
+    <div class="panel"><div class="row anim"><span class="lock" style="--s:56px"><svg data-mark="C"></svg></span><span class="icon"><svg data-mark="C" data-light></svg></span><span class="icon sm"><svg data-mark="C" data-light></svg></span></div><span class="cap">loader · app icon</span></div>
+  </section>
+</div>
+
+<script>
+const C = (light) => light
+  ? { a: "#FFFFFF", b: "#D6EBCF", l: "#BFE03C" }
+  : { a: "#1F5A2A", b: "#3E9A4C", l: "#A9D023" };
+const marks = {
+  A: (c) => `
+    <path class="ribbon" d="M18 43V18.5C18 12.7 22.7 8 28.5 8H34" fill="none" stroke="${c.a}" stroke-width="7.5" stroke-linecap="round"/>
+    <path class="bar" d="M11 23.5H27" fill="none" stroke="${c.l}" stroke-width="7.5" stroke-linecap="round"/>`,
+  B: (c) => `
+    <rect class="stem" x="12" y="14" width="8" height="30" rx="4" fill="${c.a}"/>
+    <path class="leaf" d="M16 18C19 9.5 27.5 5.5 39 6.5 38 17 30 22.5 16 21Z" fill="${c.l}"/>
+    <path class="leaf leaf2" d="M16 32c2.5-6.5 8.5-9.5 17-9-1 7.5-7 11.5-17 11.5Z" fill="${c.b}"/>`,
+  C: (c) => `
+    <g class="bloom">
+      <path class="petal" d="M22 22H12A8 8 0 0 1 4 14V12A8 8 0 0 1 12 4h2a8 8 0 0 1 8 8Z" fill="${c.a}"/>
+      <path class="petal" d="M26 22V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8v2a8 8 0 0 1-8 8Z" fill="${c.l}"/>
+      <path class="petal" d="M26 26h10a8 8 0 0 1 8 8v2a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8Z" fill="${c.a}"/>
+      <path class="petal" d="M22 26v10a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8v-2a8 8 0 0 1 8-8Z" fill="${c.b}"/>
+    </g>`,
+};
+document.querySelectorAll("svg[data-mark]").forEach(svg => {
+  svg.setAttribute("viewBox", "0 0 48 48");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Fethron CRM");
+  svg.innerHTML = marks[svg.dataset.mark](C(svg.hasAttribute("data-light")));
+});
+</script>
+</body>
+</html>
