@@ -3,6 +3,7 @@ import { Baloo_2, Nunito, Outfit } from "next/font/google";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SupportBot } from "@/components/support/SupportBot";
+import { ImageWarmup } from "@/components/ui/ImageWarmup";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import { StickyHeader } from "@/sections/StickyHeader";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <StickyHeader />
         <SmoothScroll>{children}</SmoothScroll>
         <SupportBot />
+        <ImageWarmup />
         <JsonLd data={[organizationLd(), websiteLd()]} />
       </body>
     </html>

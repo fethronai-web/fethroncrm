@@ -13,11 +13,15 @@ const COLUMNS = [
 
 export function CtaFooter() {
   return (
-    <section className="p-2.5 md:p-3">
-      {/* Desktop: one photo behind CTA + footer (with a dark fade for the links).
-          Phone: the footer sits on a solid panel so white text is always readable. */}
-      <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]">
-        <Image src={footerImg} alt="" fill placeholder="blur" sizes="100vw" className="object-cover object-center" />
+    // Phone: extra space under the card so the floating support owl never covers footer links.
+    <section className="p-2.5 pb-24 md:p-3">
+      {/* One photo behind CTA + footer on every screen, with a dark fade so the white footer text stays readable. */}
+      <div className="relative overflow-hidden rounded-[28px] bg-forest-900 md:rounded-[36px] md:bg-transparent">
+        {/* Phone: the photo fills the top (sky behind the CTA, trees and sunset behind the brand) and fades into forest. */}
+        <div className="absolute inset-x-0 top-0 h-[680px] md:inset-0 md:h-auto">
+          <Image src={footerImg} alt="" fill placeholder="blur" sizes="100vw" className="object-cover object-center" />
+          <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-forest-900 md:hidden" />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-b from-surface/40 via-transparent via-40% to-forest-900/85" />
 
         <div className="relative container-x py-20 text-center md:pt-28 md:pb-8">
@@ -28,16 +32,16 @@ export function CtaFooter() {
           </div>
         </div>
 
-        <div className="relative bg-forest-900 text-white md:bg-transparent">
-          <footer className="container-x grid gap-10 pt-14 pb-8 md:mt-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:pt-6">
-            <div>
+        <div className="relative bg-gradient-to-b from-forest-900/25 via-forest-900/60 via-35% to-forest-900/90 text-white md:bg-none">
+          <footer className="container-x grid grid-cols-3 gap-x-4 gap-y-8 pt-10 pb-7 md:mt-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-10 md:pt-6 md:pb-8">
+            <div className="col-span-3 md:col-span-1">
               <Logo size={30} tone="light" />
-              <p className="mt-4 max-w-sm text-[0.98rem] font-semibold text-white/85">The all-in-one CRM built for schools across India.</p>
-              <p className="mt-3 text-sm font-semibold text-white/65">{site.email}</p>
+              <p className="mt-3 max-w-sm text-[0.95rem] font-semibold text-white/85 md:mt-4 md:text-[0.98rem]">The all-in-one CRM built for schools across India.</p>
+              <p className="mt-2 text-sm font-semibold text-white/65 md:mt-3">{site.email}</p>
             </div>
             {COLUMNS.map((c) => (
-              <nav key={c.title} aria-label={c.title} className="grid content-start gap-2.5 text-sm font-semibold">
-                <p className="font-display text-base font-semibold">{c.title}</p>
+              <nav key={c.title} aria-label={c.title} className="grid content-start gap-2 text-[0.82rem] leading-snug font-semibold md:gap-2.5 md:text-sm">
+                <p className="font-display text-[0.95rem] font-semibold md:text-base">{c.title}</p>
                 {c.links.map((l) =>
                   l.href.startsWith("http") ? (
                     <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="text-white/80 transition-colors duration-200 hover:text-white">{l.label}</a>
@@ -48,7 +52,7 @@ export function CtaFooter() {
               </nav>
             ))}
           </footer>
-          <div className="container-x flex flex-wrap justify-between gap-3 border-t border-white/20 py-6 text-sm font-semibold text-white/70">
+          <div className="container-x flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-white/20 py-5 text-xs font-semibold text-white/70 md:py-6 md:text-sm">
             <span>© {new Date().getFullYear()} Fethron. All rights reserved.</span>
             <span>Made in India for Indian schools</span>
           </div>
