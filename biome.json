@@ -1,6 +1,6 @@
 {
   "$schema": "https://biomejs.dev/schemas/latest/schema.json",
-  "files": { "includes": ["**", "!**/node_modules", "!**/.next", "!backend/target", "!docs/**/*.html"] },
+  "files": { "includes": ["**", "!**/node_modules", "!**/.next", "!backend/target", "!docs/**/*.html", "!crm"] },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "css": { "parser": { "tailwindDirectives": true } },
   "linter": {
@@ -16,7 +16,7 @@
   },
   "overrides": [
     {
-      "includes": ["crm/src/lib/logger.ts", "landing/src/app/api/**", "**/scripts/**"],
+      "includes": ["landing/src/app/api/**", "**/scripts/**"],
       "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
     },
     {

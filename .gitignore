@@ -21,3 +21,6 @@ Thumbs.db
 # vercel
 .vercel/
 .vercel-cli/
+
+# portal lives in its own private repository (fethronai-web/fethroncrm-portal)
+crm/

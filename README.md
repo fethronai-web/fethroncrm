@@ -5,7 +5,7 @@ The all-in-one CRM built for schools. Three independent apps, each with its own 
 | Folder | What | Stack | Local URL |
 |---|---|---|---|
 | [`landing/`](landing/) | Marketing site (multi-page) | Next.js 16 · TypeScript · Tailwind v4 · GSAP | http://localhost:3002 |
-| [`crm/`](crm/) | School CRM portal (installable web app, all roles) | Next.js 16 · TypeScript · TanStack Query | http://localhost:3001 |
+| `crm/` | School CRM portal (installable web app, all roles). Private repository, cloned into this folder; not part of this repo. | Next.js 16 · TypeScript · TanStack Query | http://localhost:3001 |
 | [`backend/`](backend/) | API + background jobs | Rust · Axum · PostgreSQL | http://localhost:8080 |
 
 Nothing is shared between folders on purpose: no shared packages and no cross-imports.
@@ -13,7 +13,7 @@ Nothing is shared between folders on purpose: no shared packages and no cross-im
 ## Run locally
 ```bash
 cd landing && npm install && npm run dev   # pre-compiles every page on start, so clicks are instant
-cd crm     && npm install && npm run dev   # mock API by default (NEXT_PUBLIC_API_MODE=mock)
+cd crm     && npm install && npm run dev   # private repo (team access only); mock API by default
 ```
 `npm run preview` gives a production build, which is the fastest way to browse.
 
