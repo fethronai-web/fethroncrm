@@ -1,0 +1,42 @@
+@layer base {
+  /* Tailwind v4 resets buttons to the default cursor; show the hand on anything clickable. */
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, label[for] { cursor: pointer; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--color-surface); color: var(--color-ink);
+    font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.03em; line-height: 1.06; font-weight: 600; }
+  :focus-visible { outline: 3px solid var(--color-lime-400); outline-offset: 3px; border-radius: 10px; }
+  /* Custom scrollbar: slim forest thumb on a paper track */
+  /* Chromium: webkit pseudo-elements only (setting scrollbar-color there forces the native bar with arrow buttons). */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-width: thin; scrollbar-color: rgb(46 84 40 / 0.45) transparent; }
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-thumb { background: rgb(46 84 40 / 0.4); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgb(46 84 40 / 0.7); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  /* Inner scroll areas (support panel, lists): hairline, barely there */
+  .scroll-slim { scrollbar-width: thin; scrollbar-color: rgb(27 51 24 / 0.18) transparent; }
+  @supports selector(::-webkit-scrollbar) { .scroll-slim { scrollbar-color: auto; scrollbar-width: auto; } }
+  .scroll-slim::-webkit-scrollbar { width: 6px; }
+  .scroll-slim::-webkit-scrollbar-thumb { background: rgb(27 51 24 / 0.16); border: 0; }
+  .scroll-slim:hover::-webkit-scrollbar-thumb { background: rgb(27 51 24 / 0.3); }
+
+  ::selection { background: var(--color-lime-300); color: var(--color-forest-900); }
+
+  /* Barely-there grain so the warm palette never looks flat/plastic. */
+  @media (min-width: 1024px) and (hover: hover) {
+    body::after { content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; background-image: var(--grain); opacity: 0.03; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  }
+}

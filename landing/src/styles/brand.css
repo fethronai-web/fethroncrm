@@ -1,0 +1,30 @@
+@layer components {
+/* Logo marks double as loaders. Animations only run with .is-animated (or once on .logo:hover). */
+.mark { overflow: visible; flex: none; }
+.mark * { transform-box: fill-box; }
+
+/* ribbon f — stem draws itself, the bar follows, the dot pops in, short hold, repeat */
+.mark.is-animated .m-stem { stroke-dasharray: 48; animation: m-draw-stem 1.8s cubic-bezier(0.65, 0, 0.3, 1) infinite; }
+.mark.is-animated .m-bar { stroke-dasharray: 16; animation: m-draw-bar 1.8s cubic-bezier(0.65, 0, 0.3, 1) infinite; }
+.mark.is-animated .m-dot { transform-origin: center; animation: m-pop 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+@keyframes m-draw-stem { 0% { stroke-dashoffset: 48; } 45%, 82% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes m-draw-bar { 0%, 18% { stroke-dashoffset: 16; } 55%, 82% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes m-pop { 0%, 40% { transform: scale(0); } 60%, 82% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+
+/* Hover: minimal — only the dot lifts a touch */
+.logo .mark:not(.is-animated) .m-dot { transform-origin: center; transition: transform var(--dur-base) var(--ease-soft); }
+.logo:hover .mark:not(.is-animated) .m-dot { transform: scale(1.15); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mark.is-animated, .mark.is-animated * { animation: none !important; }
+  .mark.is-animated { animation: m-pulse 1.6s ease-in-out infinite !important; }
+  @keyframes m-pulse { 50% { opacity: 0.5; } }
+}
+
+.wordmark { font-family: var(--font-brand); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.product-pill {
+  font-family: var(--font-brand); font-weight: 600; font-size: 0.36em; letter-spacing: 0.03em;
+  padding: 0.34em 0.62em 0.3em; border-radius: var(--radius-pill); background: #e8ebc4; color: #3d4a0e;
+}
+
+}

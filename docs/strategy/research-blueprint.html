@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduBubble — Market Research & Production Blueprint</title>
+<meta name="description" content="School CRM market research, competitor analysis, compliance, tech stack and build roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   DESIGN TOKENS — "Bubble" palette (light + dark)
+   All text/background pairs meet WCAG 2.2 AA (≥ 4.5:1)
+   ========================================================= */
+:root{
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --r-sm:12px; --r-md:18px; --r-lg:26px; --r-pill:999px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+[data-theme="light"]{
+  --bg:#F5F4FB; --surface:#FFFFFF; --surface-2:#F9F8FE; --glass:rgba(255,255,255,.74);
+  --line:#E7E5F3; --line-strong:#D4D1EA;
+  --ink:#12142B; --ink-2:#3E4263; --ink-3:#62668A;
+  --brand:#5B4CF5; --brand-2:#7C6CFF; --brand-soft:#EEEBFF; --brand-ink:#4334D6;
+  --sky:#1E86F0;   --sky-soft:#E4F1FF;   --sky-ink:#0B5FB8;
+  --mint:#0FA37A;  --mint-soft:#E0F6EE;  --mint-ink:#07714F;
+  --coral:#F2704E; --coral-soft:#FFEDE6; --coral-ink:#B0401F;
+  --rose:#E5477E;  --rose-soft:#FDE7EF;  --rose-ink:#B1245A;
+  --amber:#E9A100; --amber-soft:#FFF3D4; --amber-ink:#875700;
+  --shadow:0 1px 2px rgba(18,20,43,.05),0 12px 32px -12px rgba(67,52,214,.22);
+  --shadow-lg:0 2px 6px rgba(18,20,43,.06),0 30px 60px -24px rgba(67,52,214,.32);
+  --bubble-op:.5;
+}
+[data-theme="dark"]{
+  --bg:#0B0C18; --surface:#14162A; --surface-2:#1A1D35; --glass:rgba(22,24,44,.72);
+  --line:#262A4A; --line-strong:#363B63;
+  --ink:#F2F2FA; --ink-2:#C6C8DF; --ink-3:#9497B6;
+  --brand:#8B7EFF; --brand-2:#A79DFF; --brand-soft:rgba(139,126,255,.16); --brand-ink:#BDB5FF;
+  --sky:#5AAEFF;   --sky-soft:rgba(90,174,255,.14);   --sky-ink:#9ACDFF;
+  --mint:#34D1A2;  --mint-soft:rgba(52,209,162,.14);  --mint-ink:#7BE6C4;
+  --coral:#FF8F6E; --coral-soft:rgba(255,143,110,.14); --coral-ink:#FFB59E;
+  --rose:#FF6EA3;  --rose-soft:rgba(255,110,163,.14);  --rose-ink:#FFA3C4;
+  --amber:#FFC53D; --amber-soft:rgba(255,197,61,.14);  --amber-ink:#FFD877;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 30px 60px -24px rgba(0,0,0,.7);
+  --bubble-op:.22;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden}
+a{color:var(--brand-ink);text-underline-offset:3px}
+h1,h2,h3,h4{line-height:1.15;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.55rem,2.8vw,2.2rem);font-weight:800}
+h3{font-size:1.08rem;font-weight:700}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.86em}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+
+/* ---------- Ambient bubbles ---------- */
+.bubbles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bubble{position:absolute;border-radius:50%;opacity:var(--bubble-op);
+  background:radial-gradient(circle at 30% 27%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.3) 15%,transparent 34%),
+             radial-gradient(circle at 50% 50%,var(--c1),var(--c2));
+  box-shadow:inset -14px -18px 40px rgba(10,10,40,.2),inset 10px 12px 28px rgba(255,255,255,.4);
+  animation:drift var(--d) ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(var(--x),var(--y),0) scale(1.05)}}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none}
+.orb{display:inline-block;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 32% 28%,#fff 0 8%,rgba(255,255,255,.35) 18%,transparent 36%),radial-gradient(circle,var(--c1,#A79DFF),var(--c2,#4334D6));
+  box-shadow:inset -5px -7px 14px rgba(0,0,0,.22),0 10px 20px -8px var(--c2,#4334D6)}
+.logo .orb{width:30px;height:30px}
+.spacer{flex:1}
+.tb-link{font-size:.9rem;font-weight:600;color:var(--ink-2);text-decoration:none;padding:8px 14px;border-radius:var(--r-pill)}
+.tb-link:hover{background:var(--brand-soft);color:var(--brand-ink)}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ease)}
+.icon-btn:hover{transform:rotate(-12deg) scale(1.05)}
+.icon-btn svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:var(--r-pill);font-weight:700;font-size:.9rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--brand),var(--sky));box-shadow:0 10px 22px -10px var(--brand);transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+
+/* ---------- Layout ---------- */
+.layout{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+.toc{position:sticky;top:96px;align-self:start;padding:8px 0 40px;max-height:calc(100vh - 110px);overflow:auto}
+.toc-title{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px 14px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:var(--r-pill);font-size:.88rem;font-weight:600;color:var(--ink-2);text-decoration:none;transition:background .2s,color .2s}
+.toc a .n{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);width:24px}
+.toc a:hover{background:var(--surface)}
+.toc a.active{background:var(--brand-soft);color:var(--brand-ink)}
+.toc a.active .n{color:var(--brand-ink)}
+main{min-width:0;padding-bottom:80px}
+section{padding:56px 0 8px}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;max-width:780px}
+.eyebrow{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink);background:var(--brand-soft);padding:6px 12px;border-radius:var(--r-pill)}
+.lead{font-size:1.06rem;color:var(--ink-2)}
+.muted{color:var(--ink-3);font-size:.88rem}
+
+/* ---------- Cards ---------- */
+.card{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.pad{padding:26px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 24px}
+.hero h1 .grad{background:linear-gradient(115deg,var(--brand) 10%,var(--sky) 50%,var(--rose) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{max-width:720px;margin-top:18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:var(--r-pill);font-size:.82rem;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--t,var(--brand))}
+.notice{margin-top:28px;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:var(--r-md);background:var(--amber-soft);color:var(--amber-ink);font-size:.9rem;font-weight:500}
+.notice b{font-weight:800}
+
+/* KPI tiles */
+.kpis{margin-top:32px}
+.kpi{padding:22px;position:relative;overflow:hidden}
+.kpi .orb{position:absolute;right:-18px;top:-18px;width:84px;height:84px;opacity:.9}
+.kpi .v{font-size:1.65rem;font-weight:800;letter-spacing:-.02em;margin-top:6px;position:relative}
+.kpi .l{font-size:.82rem;color:var(--ink-3);font-weight:600;position:relative;max-width:85%}
+
+/* ---------- Tones (chips/pills) ---------- */
+.tone{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);font-size:.74rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.t-brand{background:var(--brand-soft);color:var(--brand-ink)}
+.t-sky{background:var(--sky-soft);color:var(--sky-ink)}
+.t-mint{background:var(--mint-soft);color:var(--mint-ink)}
+.t-coral{background:var(--coral-soft);color:var(--coral-ink)}
+.t-rose{background:var(--rose-soft);color:var(--rose-ink)}
+.t-amber{background:var(--amber-soft);color:var(--amber-ink)}
+
+/* ---------- Competitors ---------- */
+.comp{padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .3s var(--ease),box-shadow .3s}
+.comp:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.comp-top{display:flex;align-items:center;gap:12px}
+.comp-top .orb{width:38px;height:38px}
+.comp-top h3{font-size:1rem}
+.comp .pos{font-size:.86rem;color:var(--ink-2)}
+.pm{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.84rem}
+.pm li{display:flex;gap:8px;align-items:flex-start;color:var(--ink-2)}
+.pm li::before{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:1px}
+.pm .plus::before{content:"+";background:var(--mint-soft);color:var(--mint-ink)}
+.pm .minus::before{content:"–";background:var(--rose-soft);color:var(--rose-ink)}
+
+/* Gap visual */
+.gap{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;padding:32px;margin-top:22px}
+.gap-left{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.gap-item{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px dashed var(--line-strong)}
+.gap-item .orb{width:34px;height:34px}
+.gap-item b{display:block;font-size:.9rem}
+.gap-item span{font-size:.76rem;color:var(--ink-3)}
+.arrow{font-size:2rem;color:var(--brand);font-weight:800}
+.gap-one{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.gap-one .orb{width:120px;height:120px;--c1:#B9AFFF;--c2:#4334D6;animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.gap-one b{font-size:1.1rem}
+
+.diff{counter-reset:d;display:grid;gap:12px;margin-top:22px}
+.diff li{list-style:none;counter-increment:d;display:flex;gap:16px;align-items:flex-start;padding:18px 20px}
+.diff li::before{content:counter(d);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;
+  background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.7) 0 8%,transparent 34%),linear-gradient(135deg,var(--brand),var(--sky));box-shadow:inset -3px -4px 8px rgba(0,0,0,.2)}
+.diff b{display:block;margin-bottom:2px}
+.diff span{color:var(--ink-2);font-size:.92rem}
+
+/* ---------- Range bars ---------- */
+.ranges{display:grid;gap:22px;padding:28px}
+.range-row{display:grid;grid-template-columns:220px minmax(0,1fr) 170px;gap:18px;align-items:center}
+.range-row .name{font-weight:700;font-size:.92rem}
+.range-row .name small{display:block;font-weight:500;color:var(--ink-3);font-size:.78rem}
+.track{position:relative;height:14px;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--line)}
+.fill{position:absolute;top:-1px;bottom:-1px;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 6px 14px -6px var(--b)}
+.fill::before,.fill::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 30%,#fff 0 18%,transparent 45%),var(--b);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.fill::before{left:0;background:radial-gradient(circle at 32% 30%,#fff 0 18%,transparent 45%),var(--a)}
+.fill::after{left:100%}
+.range-row .val{font-weight:800;font-size:.95rem;text-align:right}
+.scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-3);margin-top:6px}
+
+/* Plans mini */
+.plan{padding:22px;display:flex;flex-direction:column;gap:6px;position:relative}
+.plan .orb{width:44px;height:44px;margin-bottom:8px}
+.plan .price{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.plan .price small{font-size:.8rem;color:var(--ink-3);font-weight:600}
+.plan .badge{position:absolute;top:16px;right:16px}
+.plan p{font-size:.86rem;color:var(--ink-2)}
+.plan.pop{outline:2px solid var(--brand);outline-offset:-2px}
+
+/* ---------- Tables ---------- */
+.table-wrap{overflow-x:auto;padding:6px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:800;padding:14px 16px;border-bottom:1px solid var(--line-strong)}
+td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+td:first-child{color:var(--ink);font-weight:700}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:var(--surface-2)}
+
+/* ---------- Feature map ---------- */
+.fgroup{padding:24px}
+.fgroup-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fgroup-head .orb{width:36px;height:36px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:7px 12px;border-radius:var(--r-pill);font-size:.82rem;font-weight:600;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);transition:all .2s}
+.tag:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--brand-soft)}
+.pipeline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 16px}
+.pipeline .stage{padding:8px 14px;border-radius:var(--r-pill);font-size:.8rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--sa),var(--sb));box-shadow:inset -3px -4px 8px rgba(0,0,0,.14)}
+.pipeline .sep{color:var(--ink-3);font-weight:800}
+
+/* ---------- Stack ---------- */
+.stack-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.stack-row:last-child{border-bottom:0}
+.stack-row .k{font-size:.8rem;font-weight:700;color:var(--ink-3);padding-top:2px}
+.stack-row .v b{font-weight:800}
+.stack-row .v .ver{margin-left:6px}
+.stack-row .v small{display:block;color:var(--ink-3);font-size:.8rem;margin-top:2px}
+.lang-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.lang-head .orb{width:40px;height:40px}
+
+/* ---------- Diagram ---------- */
+.diagram{padding:20px;overflow-x:auto}
+.diagram svg{width:100%;min-width:760px;height:auto;display:block}
+.dg-node rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.2}
+.dg-node.brand rect{fill:var(--brand-soft);stroke:var(--brand)}
+.dg-node.sky rect{fill:var(--sky-soft);stroke:var(--sky)}
+.dg-node.mint rect{fill:var(--mint-soft);stroke:var(--mint)}
+.dg-node.coral rect{fill:var(--coral-soft);stroke:var(--coral)}
+.dg-node.rose rect{fill:var(--rose-soft);stroke:var(--rose)}
+.dg-node text{fill:var(--ink);font-family:var(--font);font-size:13px;font-weight:700}
+.dg-node text.s{fill:var(--ink-3);font-size:11px;font-weight:600}
+.dg-edge{stroke:var(--ink-3);stroke-width:1.4;fill:none}
+.dg-label{fill:var(--ink-3);font-family:var(--font);font-size:11px;font-weight:600}
+pre.tree{margin:0;padding:22px;font-family:var(--mono);font-size:.82rem;line-height:1.7;color:var(--ink-2);overflow-x:auto;white-space:pre}
+pre.tree .d{color:var(--brand-ink);font-weight:700}
+pre.tree .c{color:var(--ink-3)}
+
+/* ---------- Palette swatches ---------- */
+.swatch{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:transform .25s var(--ease);text-align:left;font-family:inherit;color:inherit;padding:0}
+.swatch:hover{transform:translateY(-4px)}
+.swatch .sw{height:96px;position:relative;display:grid;place-items:center}
+.swatch .sw .orb{width:56px;height:56px}
+.swatch .info{padding:12px 14px}
+.swatch .info b{display:block;font-size:.88rem}
+.swatch .info code{color:var(--ink-3)}
+.swatch .info .copied{color:var(--mint-ink);font-weight:700;font-size:.76rem}
+.rules{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;font-size:.9rem;color:var(--ink-2)}
+.rules li::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--brand)}
+
+/* ---------- Roadmap ---------- */
+.gantt{padding:26px}
+.g-scale,.g-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:center}
+.g-scale .ticks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-3);font-weight:700}
+.g-row{padding:12px 0;border-top:1px solid var(--line)}
+.g-row .lbl b{display:block;font-size:.9rem}
+.g-row .lbl span{font-size:.78rem;color:var(--ink-3)}
+.g-track{position:relative;height:34px;border-radius:var(--r-pill);background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%)}
+.g-bar{position:absolute;top:0;bottom:0;border-radius:var(--r-pill);display:flex;align-items:center;padding:0 12px;font-size:.74rem;font-weight:800;color:#fff;white-space:nowrap;background:linear-gradient(135deg,var(--ga),var(--gb));box-shadow:inset -4px -6px 12px rgba(0,0,0,.14),0 8px 16px -10px var(--gb);width:0;transition:width 1s var(--ease)}
+.g-bar.ongoing{background:repeating-linear-gradient(135deg,var(--ga) 0 10px,var(--gb) 10px 20px)}
+
+/* ---------- Decisions ---------- */
+.dec{padding:20px;display:flex;gap:14px;align-items:flex-start}
+.dec input{width:20px;height:20px;accent-color:var(--brand);margin-top:2px;flex:none}
+.dec b{display:block;margin-bottom:2px}
+.dec span{font-size:.88rem;color:var(--ink-2)}
+
+/* ---------- Sources ---------- */
+.src{padding:22px}
+.src h3{font-size:.9rem;margin-bottom:10px}
+.src ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.84rem}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px 24px;text-align:center;font-size:.82rem;color:var(--ink-3)}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .g2,.g3,.g4,.g5{grid-template-columns:1fr}
+  .gap{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}
+  .range-row{grid-template-columns:1fr}.range-row .val{text-align:left}
+  .g-scale,.g-row{grid-template-columns:1fr}.g-scale .lbl{display:none}
+  .stack-row{grid-template-columns:1fr;gap:4px}
+  .tb-link{display:none}
+  .layout{padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media print{
+  .bubbles,.topbar,.toc{display:none}.layout{display:block}.card{box-shadow:none;backdrop-filter:none;background:#fff}
+  .reveal{opacity:1;transform:none}section{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="in">
+    <a class="logo" href="#top"><span class="orb"></span><span class="brand-name">EduBubble</span></a>
+    <span class="tone t-brand" style="margin-left:6px">Blueprint v1</span>
+    <div class="spacer"></div>
+    <a class="tb-link" href="#competitors">Competitors</a>
+    <a class="tb-link" href="#stack">Tech stack</a>
+    <a class="tb-link" href="#roadmap">Roadmap</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn" href="pricing-incentives.html">Pricing page →</a>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <nav class="toc" aria-label="Sections">
+    <p class="toc-title">On this page</p>
+    <a href="#overview"><span class="n">00</span>Overview</a>
+    <a href="#competitors"><span class="n">01</span>Competitors</a>
+    <a href="#pricing"><span class="n">02</span>Market pricing</a>
+    <a href="#compliance"><span class="n">03</span>Compliance</a>
+    <a href="#features"><span class="n">04</span>Feature map</a>
+    <a href="#stack"><span class="n">05</span>Tech stack</a>
+    <a href="#webapp"><span class="n">05b</span>Web app (PWA)</a>
+    <a href="#architecture"><span class="n">06</span>Architecture</a>
+    <a href="#design"><span class="n">07</span>Design system</a>
+    <a href="#roadmap"><span class="n">08</span>Roadmap</a>
+    <a href="#decisions"><span class="n">09</span>Decisions</a>
+    <a href="#sources"><span class="n">10</span>Sources</a>
+  </nav>
+
+  <main>
+    <!-- ================= OVERVIEW ================= -->
+    <section class="hero" id="overview">
+      <span class="eyebrow">Market research & production blueprint · 8 Dec 2026</span>
+      <h1 style="margin-top:16px">School CRM that runs the school <span class="grad">and fills its seats.</span></h1>
+      <p class="lead">This page covers the Indian K-12 market, what competitors charge and where they fall short, the compliance rules, the full feature map, and a production TypeScript + Rust architecture for a school CRM sold as one yearly plan: ERP, admission CRM, website and Meta admission leads together.</p>
+      <div class="meta">
+        <span class="chip"><i style="--t:var(--coral)"></i>Market: Tier-2 & Tier-3 India (CBSE · State)</span>
+        <span class="chip"><i style="--t:var(--sky)"></i>Frontend: TypeScript</span>
+        <span class="chip"><i style="--t:var(--amber)"></i>Backend: Rust</span>
+        <span class="chip"><i style="--t:var(--mint)"></i>Billing: yearly + 14-day trial</span>
+      </div>
+
+      <div class="grid g5 kpis">
+        <div class="card kpi reveal"><span class="orb" style="--c1:#B9AFFF;--c2:#4334D6"></span><div class="l">Tier-2/3 school fee</div><div class="v">₹800–4k</div><div class="l">per month · 200–1,500 students</div></div>
+        <div class="card kpi reveal"><span class="orb" style="--c1:#A6D4FF;--c2:#1E86F0"></span><div class="l">Meta cost per admission lead</div><div class="v">₹100–400</div><div class="l">Tier-2/3 towns</div></div>
+        <div class="card kpi reveal"><span class="orb" style="--c1:#FFC2D7;--c2:#E5477E"></span><div class="l">DPDP main duties begin</div><div class="v">~May 2027</div><div class="l">children's consent rules</div></div>
+        <div class="card kpi reveal"><span class="orb" style="--c1:#9DEBD0;--c2:#0FA37A"></span><div class="l">Vendors we replace</div><div class="v">4 → 1</div><div class="l">ERP · CRM · website · ads</div></div>
+        <div class="card kpi reveal"><span class="orb" style="--c1:#FFE09A;--c2:#E9A100"></span><div class="l">Peak selling window</div><div class="v">Oct–Jan</div><div class="l">before admissions peak</div></div>
+      </div>
+
+      <div class="notice reveal" role="note">
+        <span style="font-size:1.2rem">⚠️</span>
+        <div><b>About the data.</b> Indian ERP vendors rarely publish prices, so most figures come from vendor or agency blogs. Treat them as estimates and confirm with 2–3 real quotes. Confirm DPDP details with a lawyer against the gazette text (G.S.R. 846(E)). Check library versions again on the day we scaffold.</div>
+      </div>
+    </section>
+
+    <!-- ================= COMPETITORS ================= -->
+    <section id="competitors">
+      <div class="sec-head reveal">
+        <span class="eyebrow">01 · Competitors</span>
+        <h2>Who we're up against</h2>
+        <p class="lead">There are two groups. School ERPs run daily operations but treat admissions as an afterthought. Admission CRMs manage leads but don't run the school. No one bundles both with the website and the ads that create the leads.</p>
+      </div>
+      <div class="grid g3" id="compGrid"></div>
+
+      <div class="card gap reveal">
+        <div>
+          <p class="muted" style="font-weight:700;margin-bottom:12px">What a school buys today</p>
+          <div class="gap-left">
+            <div class="gap-item"><span class="orb" style="--c1:#B9AFFF;--c2:#4334D6"></span><div><b>School ERP</b><span>Entab, Fedena…</span></div></div>
+            <div class="gap-item"><span class="orb" style="--c1:#A6D4FF;--c2:#1E86F0"></span><div><b>Admission CRM</b><span>Meritto, ExtraaEdge…</span></div></div>
+            <div class="gap-item"><span class="orb" style="--c1:#FFC2D7;--c2:#E5477E"></span><div><b>Website</b><span>Local agency</span></div></div>
+            <div class="gap-item"><span class="orb" style="--c1:#FFC7B5;--c2:#F2704E"></span><div><b>Meta ads</b><span>Separate agency</span></div></div>
+          </div>
+          <p class="muted" style="margin-top:12px">Four bills and four logins. Leads end up in Excel and WhatsApp.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="gap-one">
+          <span class="orb"></span>
+          <b>One yearly plan</b>
+          <p class="muted">Every lead is tracked from <b>ad click → WhatsApp reply → visit → admission → first fee</b>, and the results go back to Meta.</p>
+        </div>
+      </div>
+
+      <ol class="diff">
+        <li class="card reveal"><div><b>Closed-loop admission attribution</b><span>Stage changes go back to Meta through the Conversions API, so ads optimise for real admissions instead of form fills.</span></div></li>
+        <li class="card reveal"><div><b>A website built into the product</b><span>Multi-tenant themes whose forms post straight into the CRM. The school doesn't hire an agency, and the website costs us very little per school.</span></div></li>
+        <li class="card reveal"><div><b>3D bubble UI that's fast on ₹8k phones</b><span>WebGL only on marketing pages. The portal uses CSS-only depth and offline-tolerant attendance.</span></div></li>
+        <li class="card reveal"><div><b>WhatsApp-first</b><span>Parents get a reply within 60 seconds, plus fee reminders and notices, at Meta's rates with no markup. Competitors are weak here.</span></div></li>
+        <li class="card reveal"><div><b>Live in under a week</b><span>Excel import, a website preview by day 7, then the yearly plan at day 14. Entab's rollouts reportedly take up to 2 months.</span></div></li>
+      </ol>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section id="pricing">
+      <div class="sec-head reveal">
+        <span class="eyebrow">02 · Market pricing</span>
+        <h2>What schools pay today</h2>
+        <p class="lead">Price ranges reported in the 2026 Indian market. Bars are drawn to scale within each row.</p>
+      </div>
+      <div class="card ranges reveal" id="ranges"></div>
+
+      <div class="sec-head reveal" style="margin-top:44px">
+        <span class="eyebrow" style="background:var(--coral-soft);color:var(--coral-ink)">Tier-2 & Tier-3 reality check</span>
+        <h3 style="font-size:1.3rem">Why we priced lower than the market average</h3>
+        <p class="muted">Our schools are mostly in Tier-2 and Tier-3 towns. Metro-level pricing (₹1L+) would stall every sale.</p>
+      </div>
+      <div class="grid g4">
+        <div class="card pad reveal"><span class="tone t-coral">Budget</span><h3 style="margin:10px 0 6px">Small cheques win</h3><p class="muted">Budget ERPs charge ₹4–12/student/month or a flat ₹9–15k/yr. A ₹15–30k yearly plan is a yes the principal can give in one demo. A ₹1L+ plan waits for the trust owner.</p></div>
+        <div class="card pad reveal"><span class="tone t-mint">Cash flow</span><h3 style="margin:10px 0 6px">Fees first</h3><p class="muted">Fee dues are their biggest pain. Lead with WhatsApp dues reminders, UPI QR receipts and a defaulter list. That's what sells.</p></div>
+        <div class="card pad reveal"><span class="tone t-sky">Phones</span><h3 style="margin:10px 0 6px">Web app, no download</h3><p class="muted">Many parents won't install an app. A WhatsApp link opens the web app instantly, with no Play Store and no storage used. It must stay light on cheap Android phones.</p></div>
+        <div class="card pad reveal"><span class="tone t-brand">Simple</span><h3 style="margin:10px 0 6px">Hindi + simple mode</h3><p class="muted">Hindi UI, Hindi training videos, and advanced modules hidden by default. Ads are cheaper here (₹100–400 per lead), so the Admission Booster pays back fast.</p></div>
+      </div>
+
+      <div class="sec-head reveal" style="margin-top:40px">
+        <h3 style="font-size:1.3rem">Our recommended plans (yearly, excl. GST)</h3>
+        <p class="muted">Full interactive breakdown, incentives and ROI calculator: <a href="pricing-incentives.html">pricing-incentives.html</a></p>
+      </div>
+      <div class="grid g4">
+        <div class="card plan reveal"><span class="orb" style="--c1:#9DEBD0;--c2:#0FA37A"></span><h3>Seed</h3><div class="price">₹14,999<small> /yr</small></div><p>≤ 300 students · ₹1,250/month. The <b>full advanced admission CRM</b> (Meta leads, pipeline, follow-ups) plus fees, attendance, report cards and the parent web app. No website.</p></div>
+        <div class="card plan pop reveal"><span class="tone t-brand badge">Most popular</span><span class="orb" style="--c1:#B9AFFF;--c2:#4334D6"></span><h3>Bloom</h3><div class="price">₹29,999<small> /yr</small></div><p>≤ 800 students · ₹2,500/month. Adds a 6-page website with your own domain, an online admission form, online fees, transport and certificates.</p></div>
+        <div class="card plan reveal"><span class="orb" style="--c1:#A6D4FF;--c2:#1E86F0"></span><h3>Campus Pro</h3><div class="price">₹54,999<small> /yr</small></div><p>≤ 1,500 students · ₹4,583/month. Adds 3 months of Meta ads management, WhatsApp auto-reply, a custom website and bus GPS.</p></div>
+        <div class="card plan reveal"><span class="orb" style="--c1:#FFC7B5;--c2:#F2704E"></span><h3>Group</h3><div class="price">Custom</div><p>2+ branches, from ₹35/student/yr. <b>Admission Booster add-on: ₹14,999/season</b> for Seed and Bloom.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= COMPLIANCE ================= -->
+    <section id="compliance">
+      <div class="sec-head reveal">
+        <span class="eyebrow">03 · Compliance</span>
+        <h2>India-specific rules, designed in from day one</h2>
+        <p class="lead">Adding these later is expensive, so they're part of the data model from the first migration.</p>
+      </div>
+      <div class="card table-wrap reveal">
+        <table>
+          <thead><tr><th>Requirement</th><th>Status</th><th>What the product must do</th></tr></thead>
+          <tbody>
+            <tr><td>DPDP Act 2023 + Rules 2025</td><td><span class="tone t-amber">Phased · ~13 May 2027</span></td><td>Consent ledger (purpose, timestamp, version), privacy notice, access/correct/erase/export rights, breach workflow, retention policies, grievance officer page. MeitY has floated a shorter 12-month timeline.</td></tr>
+            <tr><td>Children's data (Sec 9, Rule 10)</td><td><span class="tone t-amber">Phased · ~13 May 2027</span></td><td>Verifiable parental consent (OTP to a known parent number). No behavioural tracking or ads aimed at students. Marketing consent kept separate from educational processing, which has a narrow exemption.</td></tr>
+            <tr><td>APAAR ID / UDISE+</td><td><span class="tone t-rose">Required 2026-27</span></td><td>APAAR ID field and validation on students, UDISE+ format exports, DigiLocker-ready records.</td></tr>
+            <tr><td>TRAI DLT (SMS)</td><td><span class="tone t-rose">Mandatory</span></td><td>Template registry storing DLT template IDs, plus entity ID and header per school.</td></tr>
+            <tr><td>GST invoicing</td><td><span class="tone t-rose">Mandatory</span></td><td>SaaS invoices with GSTIN, and fee receipts in each school's own format.</td></tr>
+            <tr><td>RTE 25% quota</td><td><span class="tone t-sky">State-specific</span></td><td>Seat category tracking in admissions, with lottery support.</td></tr>
+            <tr><td>NEP 2020 Holistic Progress Card</td><td><span class="tone t-sky">Rolling out</span></td><td>Configurable report-card engine supporting CBSE, State boards and PARAKH HPC formats.</td></tr>
+            <tr><td>Meta advertising policy</td><td><span class="tone t-mint">Ongoing</span></td><td>Target parents 18+, consent checkbox and privacy link on every lead form.</td></tr>
+            <tr><td>Data residency</td><td><span class="tone t-mint">Recommended</span></td><td>Host in AWS ap-south-1 (Mumbai) / ap-south-2 (Hyderabad). Not required by law, but it builds trust.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section id="features">
+      <div class="sec-head reveal">
+        <span class="eyebrow">04 · Feature map</span>
+        <h2>Everything the product does</h2>
+        <p class="lead">Five areas, eleven roles and one database. The admission pipeline is the centre of the pitch.</p>
+      </div>
+
+      <div class="card fgroup reveal" style="margin-bottom:18px">
+        <div class="fgroup-head"><span class="orb" style="--c1:#A6D4FF;--c2:#1E86F0"></span><h3>Admission CRM · pipeline</h3></div>
+        <div class="pipeline" id="pipeline"></div>
+        <div class="tags" id="tags-crm"></div>
+      </div>
+      <div class="grid g2" id="featureGroups"></div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section id="stack">
+      <div class="sec-head reveal">
+        <span class="eyebrow">05 · Tech stack</span>
+        <h2>TypeScript frontend, Rust backend</h2>
+        <p class="lead">These were the current stable releases in late 2026. Pin minor versions, because Axum 0.9 is in development with breaking changes.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card pad reveal">
+          <div class="lang-head"><span class="orb" style="--c1:#A6D4FF;--c2:#1E86F0"></span><div><h3>Frontend</h3><span class="muted">TypeScript</span></div></div>
+          <div id="fe"></div>
+        </div>
+        <div class="card pad reveal">
+          <div class="lang-head"><span class="orb" style="--c1:#FFC7B5;--c2:#F2704E"></span><div><h3>Backend</h3><span class="muted">Rust</span></div></div>
+          <div id="be"></div>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card pad reveal">
+          <h3 style="margin-bottom:12px">Integrations</h3>
+          <ul class="rules">
+            <li><span><b>Meta Lead Ads</b>: <code>leadgen</code> webhook (Graph v25.x) sends an ID → we fetch fields with a Page token → stages go back via CAPI</span></li>
+            <li><span><b>WhatsApp Cloud API</b> directly from Meta, with no reseller markup</span></li>
+            <li><span><b>Razorpay / Cashfree</b> on each school's own merchant account, with signed webhooks</span></li>
+            <li><span><b>Google Ads</b> lead forms and offline conversions</span></li>
+            <li><span>DLT SMS, AWS SES, biometric/RFID, Tally export</span></li>
+          </ul>
+        </div>
+        <div class="card pad reveal">
+          <h3 style="margin-bottom:12px">Infra & DevOps</h3>
+          <ul class="rules">
+            <li><span>Docker on AWS Mumbai (ECS Fargate first, then EKS)</span></li>
+            <li><span>RDS Postgres Multi-AZ with PITR, ElastiCache Valkey, S3 and CloudFront</span></li>
+            <li><span>GitHub Actions: fmt, clippy, nextest, sqlx offline check, Vitest, Playwright, cargo-deny</span></li>
+            <li><span>Terraform/OpenTofu, expand/contract migrations, daily restore drills</span></li>
+          </ul>
+        </div>
+        <div class="card pad reveal">
+          <h3 style="margin-bottom:12px">Security baseline</h3>
+          <ul class="rules">
+            <li><span>Postgres RLS <b>plus</b> <code>tenant_id</code> in every query</span></li>
+            <li><span>OWASP ASVS L2, CSP/HSTS, rate limits, signed webhooks</span></li>
+            <li><span>Field encryption for APAAR/Aadhaar, and an audit log on every write</span></li>
+            <li><span>Secrets Manager, least-privilege IAM, and a pen-test before launch</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WEB APP (PWA) ================= -->
+    <section id="webapp" style="padding-top:36px">
+      <div class="sec-head reveal">
+        <span class="eyebrow" style="background:var(--mint-soft);color:var(--mint-ink)">Decision · no native app</span>
+        <h2>One web app for every device</h2>
+        <p class="lead">There's no Play Store or App Store app. We build one installable web app (PWA) from a single Next.js codebase that works on phones, tablets and laptops. It shows the right screens to admins, teachers, parents and drivers based on their role.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card pad reveal">
+          <div class="lang-head"><span class="orb" style="--c1:#9DEBD0;--c2:#0FA37A"></span><div><h3>What it does</h3><span class="muted">Feels like an app, but needs no download</span></div></div>
+          <ul class="rules" style="margin-top:12px">
+            <li><span><b>Responsive</b> from a 360px phone up to a desktop monitor, with one codebase and role-based screens</span></li>
+            <li><span><b>Installable</b> with "Add to Home Screen" on Android, iPhone and laptops: an icon, full-screen view and a splash screen</span></li>
+            <li><span><b>Opens straight from a WhatsApp link.</b> OTP login, and parents stay signed in</span></li>
+            <li><span><b>Works offline:</b> attendance marked without internet syncs later, and the last receipt and report card stay cached</span></li>
+            <li><span><b>Push notifications</b> on Android, and on iPhone (iOS 16.4+) once it's added to the home screen. WhatsApp stays the main channel</span></li>
+            <li><span><b>Performance budget:</b> parent pages under about 170 KB of JS, and tested on ₹6–8k Android phones over slow 3G/4G</span></li>
+            <li><span><b>Optional Play Store listing</b> later, as a thin wrapper (TWA) around the same web app, with no separate code</span></li>
+          </ul>
+        </div>
+        <div class="card pad reveal">
+          <div class="lang-head"><span class="orb" style="--c1:#FFE09A;--c2:#E9A100"></span><div><h3>Limits & how we handle them</h3><span class="muted">Known limits, planned for up front</span></div></div>
+          <div class="table-wrap" style="padding:0;margin-top:6px">
+            <table>
+              <thead><tr><th>Limit</th><th>Our approach</th></tr></thead>
+              <tbody>
+                <tr><td>Bus GPS stops when the screen is off</td><td>The driver keeps the web app open (screen Wake Lock), or the school uses a low-cost hardware GPS tracker that sends data to our API</td></tr>
+                <tr><td>iPhone push needs a home-screen install</td><td>Fall back to WhatsApp/SMS. Most Tier-2/3 parents use Android anyway</td></tr>
+                <tr><td>Biometric / RFID devices</td><td>Integrated server-side: the device pushes to our API, so no browser access is needed</td></tr>
+                <tr><td>iOS can clear unused offline data</td><td>The server is the source of truth, and the cache refills on the next open</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="margin-top:14px">Tooling: Next.js 16 + <b>Serwist</b> (service worker), Web App Manifest, Web Push (VAPID) sent from the Rust API, IndexedDB for the offline queue, and Playwright tests on mobile viewports.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ARCHITECTURE ================= -->
+    <section id="architecture">
+      <div class="sec-head reveal">
+        <span class="eyebrow">06 · Architecture</span>
+        <h2>A modular monolith, built to scale</h2>
+        <p class="lead">One Rust API and one worker binary over PostgreSQL. Microservices would be premature for the first few thousand schools.</p>
+      </div>
+      <div class="card diagram reveal">
+        <svg viewBox="0 0 960 540" role="img" aria-labelledby="dgTitle">
+          <title id="dgTitle">System architecture: Next.js apps behind a CDN call a Rust Axum API, which receives webhooks and serves the installable web app on every device, and uses PostgreSQL, Valkey, S3 and background workers that send messages and conversions.</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink-3)"/></marker>
+          </defs>
+          <!-- CDN -->
+          <g class="dg-node"><rect x="200" y="10" width="560" height="44" rx="22"/><text x="480" y="37" text-anchor="middle">CDN + WAF · Cloudflare / CloudFront</text></g>
+          <!-- frontends -->
+          <path class="dg-edge" d="M285 54V88" marker-end="url(#ah)"/><path class="dg-edge" d="M480 54V88" marker-end="url(#ah)"/><path class="dg-edge" d="M675 54V88" marker-end="url(#ah)"/>
+          <g class="dg-node sky"><rect x="200" y="90" width="170" height="64" rx="18"/><text x="285" y="117" text-anchor="middle">Marketing site</text><text class="s" x="285" y="136" text-anchor="middle">Next.js 16 · SSR/ISR</text></g>
+          <g class="dg-node sky"><rect x="395" y="90" width="170" height="64" rx="18"/><text x="480" y="117" text-anchor="middle">School websites</text><text class="s" x="480" y="136" text-anchor="middle">multi-tenant · custom domains</text></g>
+          <g class="dg-node sky"><rect x="590" y="90" width="170" height="64" rx="18"/><text x="675" y="117" text-anchor="middle">CRM / ERP portal</text><text class="s" x="675" y="136" text-anchor="middle">Next.js 16 · TanStack</text></g>
+          <!-- to API -->
+          <path class="dg-edge" d="M285 154L370 208" marker-end="url(#ah)"/><path class="dg-edge" d="M480 154V208" marker-end="url(#ah)"/><path class="dg-edge" d="M675 154L590 208" marker-end="url(#ah)"/>
+          <text class="dg-label" x="492" y="186">typed OpenAPI client</text>
+          <!-- API -->
+          <g class="dg-node brand"><rect x="300" y="210" width="360" height="88" rx="22"/><text x="480" y="244" text-anchor="middle" style="font-size:15px">Rust API · Axum 0.8</text><text class="s" x="480" y="266" text-anchor="middle">auth · RBAC · tenants · audit</text><text class="s" x="480" y="283" text-anchor="middle">admissions · fees · attendance · exams …</text></g>
+          <!-- webhooks left -->
+          <g class="dg-node coral"><rect x="10" y="190" width="200" height="40" rx="20"/><text x="110" y="215" text-anchor="middle">Meta Lead Ads webhook</text></g>
+          <g class="dg-node mint"><rect x="10" y="236" width="200" height="40" rx="20"/><text x="110" y="261" text-anchor="middle">WhatsApp Cloud API</text></g>
+          <g class="dg-node"><rect x="10" y="282" width="200" height="40" rx="20"/><text x="110" y="307" text-anchor="middle">Razorpay webhooks</text></g>
+          <path class="dg-edge" d="M210 210L298 240" marker-end="url(#ah)"/><path class="dg-edge" d="M210 256H298" marker-end="url(#ah)"/><path class="dg-edge" d="M210 302L298 272" marker-end="url(#ah)"/>
+          <!-- apps right -->
+          <g class="dg-node rose"><rect x="750" y="190" width="200" height="40" rx="20"/><text x="850" y="215" text-anchor="middle">Parents · web app (PWA)</text></g>
+          <g class="dg-node rose"><rect x="750" y="236" width="200" height="40" rx="20"/><text x="850" y="261" text-anchor="middle">Teachers · web app (PWA)</text></g>
+          <g class="dg-node rose"><rect x="750" y="282" width="200" height="40" rx="20"/><text x="850" y="307" text-anchor="middle">Bus GPS · phone / tracker</text></g>
+          <path class="dg-edge" d="M750 210L662 240" marker-end="url(#ah)"/><path class="dg-edge" d="M750 256H662" marker-end="url(#ah)"/><path class="dg-edge" d="M750 302L662 272" marker-end="url(#ah)"/>
+          <!-- storage row -->
+          <path class="dg-edge" d="M400 298L195 368" marker-end="url(#ah)"/><path class="dg-edge" d="M450 298L385 368" marker-end="url(#ah)"/><path class="dg-edge" d="M510 298L575 368" marker-end="url(#ah)"/><path class="dg-edge" d="M560 298L765 368" marker-end="url(#ah)"/>
+          <text class="dg-label" x="604" y="352">enqueue jobs</text>
+          <g class="dg-node"><rect x="110" y="370" width="170" height="64" rx="18"/><text x="195" y="397" text-anchor="middle">PostgreSQL 17/18</text><text class="s" x="195" y="416" text-anchor="middle">RLS · PITR · partitions</text></g>
+          <g class="dg-node"><rect x="300" y="370" width="170" height="64" rx="18"/><text x="385" y="397" text-anchor="middle">Valkey</text><text class="s" x="385" y="416" text-anchor="middle">cache · rate limit · pub/sub</text></g>
+          <g class="dg-node"><rect x="490" y="370" width="170" height="64" rx="18"/><text x="575" y="397" text-anchor="middle">S3 · Mumbai</text><text class="s" x="575" y="416" text-anchor="middle">documents · media</text></g>
+          <g class="dg-node brand"><rect x="680" y="370" width="170" height="64" rx="18"/><text x="765" y="397" text-anchor="middle">Rust workers</text><text class="s" x="765" y="416" text-anchor="middle">jobs · Typst PDFs</text></g>
+          <!-- outputs -->
+          <path class="dg-edge" d="M765 434V468" marker-end="url(#ah)"/>
+          <g class="dg-node mint"><rect x="560" y="470" width="390" height="50" rx="25"/><text x="755" y="500" text-anchor="middle">WhatsApp · SMS · Email · Meta CAPI · Google OCI</text></g>
+        </svg>
+      </div>
+      <div class="card reveal" style="margin-top:18px">
+<pre class="tree"><span class="d">crates/</span>
+  <span class="d">api/</span>           <span class="c"># axum routers, extractors, OpenAPI (utoipa)</span>
+  <span class="d">domain/</span>        <span class="c"># pure business logic: admissions, fees, attendance…</span>
+  <span class="d">db/</span>            <span class="c"># sqlx queries + migrations (RLS policies)</span>
+  <span class="d">jobs/</span>          <span class="c"># worker binary (SKIP LOCKED queue)</span>
+  <span class="d">integrations/</span>  <span class="c"># meta, whatsapp, razorpay, sms, email</span>
+  <span class="d">pdf/</span>           <span class="c"># typst templates: report cards, receipts, TCs</span>
+  <span class="d">common/</span>        <span class="c"># errors, config, telemetry, auth</span>
+<span class="d">apps/</span>
+  <span class="d">web/</span>           <span class="c"># Next.js: marketing + multi-tenant school sites</span>
+  <span class="d">portal/</span>        <span class="c"># Next.js PWA: admin, teacher, parent, driver (one app, role-based)</span>
+<span class="d">packages/</span>
+  <span class="d">ui/</span>            <span class="c"># bubble design system (shadcn-based)</span>
+  <span class="d">api-client/</span>    <span class="c"># generated from OpenAPI</span>
+  <span class="d">config/</span>        <span class="c"># eslint, tsconfig, tailwind preset</span></pre>
+      </div>
+    </section>
+
+    <!-- ================= DESIGN ================= -->
+    <section id="design">
+      <div class="sec-head reveal">
+        <span class="eyebrow">07 · Design system</span>
+        <h2>The "Bubble" palette</h2>
+        <p class="lead">Six tones with light and dark values. Each tone has a <b>solid</b> for fills and bubbles, a <b>soft</b> background and an <b>ink</b> colour for text, so every text pair passes WCAG AA. Click a swatch to copy its hex.</p>
+      </div>
+      <div class="grid g3" id="swatches"></div>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card pad reveal">
+          <h3 style="margin-bottom:12px">Visual language</h3>
+          <ul class="rules">
+            <li><span>Spherical bubbles: radial gradient, specular highlight and inner shadow</span></li>
+            <li><span>Glass cards: <code>backdrop-filter</code>, 1px hairline border, 18–26px radius</span></li>
+            <li><span>Type: Plus Jakarta Sans (UI) + JetBrains Mono (codes, IDs, hex)</span></li>
+            <li><span>Neutral surfaces with a slight violet tint, so the brand colour stays visible</span></li>
+            <li><span>Dark mode is designed alongside light, not auto-inverted</span></li>
+          </ul>
+        </div>
+        <div class="card pad reveal">
+          <h3 style="margin-bottom:12px">Portal UX rules</h3>
+          <ul class="rules">
+            <li><span>Real WebGL (R3F) only on the landing hero and celebration states. It's lazy-loaded and turned off for reduced motion or save-data</span></li>
+            <li><span>CSS-only depth in the portal, aiming for a 60fps feel on low-end Android</span></li>
+            <li><span>Attendance in 3 taps, a Ctrl+K command palette, and dense but calm tables</span></li>
+            <li><span>WCAG 2.2 AA, Hindi-ready typography, offline-tolerant attendance entry</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section id="roadmap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">08 · Roadmap</span>
+        <h2>Production quality, admission CRM first</h2>
+        <p class="lead">The admission CRM and website ship first, because that's what schools buy between October and March. Durations are rough estimates in weeks.</p>
+      </div>
+      <div class="card gantt reveal" id="gantt"></div>
+    </section>
+
+    <!-- ================= DECISIONS ================= -->
+    <section id="decisions">
+      <div class="sec-head reveal">
+        <span class="eyebrow">09 · Decisions</span>
+        <h2>What we need from you before scaffolding</h2>
+        <p class="muted">Ticks are saved in this browser.</p>
+      </div>
+      <div class="grid g2" id="decGrid"></div>
+    </section>
+
+    <!-- ================= SOURCES ================= -->
+    <section id="sources">
+      <div class="sec-head reveal">
+        <span class="eyebrow">10 · Sources</span>
+        <h2>Where these numbers come from</h2>
+        <p class="muted">Accessed December 2026. Most are vendor or agency publications, so treat the figures as estimates.</p>
+      </div>
+      <div class="grid g3" id="srcGrid"></div>
+    </section>
+  </main>
+</div>
+
+<footer>EduBubble (placeholder name) · Research & Blueprint v1 · 8 Dec 2026 · Companion to <a href="pricing-incentives.html">pricing-incentives.html</a></footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+  /* ---------- Theme ---------- */
+  const root = document.documentElement;
+  const saved = localStorage.getItem("eb-theme");
+  const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const setTheme = t => {
+    root.dataset.theme = t; localStorage.setItem("eb-theme", t);
+    $("#themeIcon").innerHTML = t === "dark"
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+      : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  };
+  const forced = new URLSearchParams(location.search).get("theme");
+  setTheme(["light","dark"].includes(forced) ? forced : saved || (prefersDark ? "dark" : "light"));
+  $("#themeBtn").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+
+  /* ---------- Bubbles ---------- */
+  const pal = [["#B9AFFF","#4334D6"],["#A6D4FF","#1E86F0"],["#FFC2D7","#E5477E"],["#9DEBD0","#0FA37A"],["#FFC7B5","#F2704E"],["#FFE09A","#E9A100"]];
+  const bb = $("#bubbles");
+  for (let i = 0; i < 10; i++) {
+    const b = document.createElement("div"), s = 60 + Math.random() * 200, p = pal[i % pal.length];
+    b.className = "bubble";
+    // keep bubbles in the side gutters so they never sit on top of text
+    const x = i % 2 ? 86 + Math.random()*14 : Math.random()*12;
+    b.style.cssText = `width:${s}px;height:${s}px;left:calc(${x}% - ${s/2}px);top:${Math.random()*100}%;--c1:${p[0]};--c2:${p[1]};--d:${12+Math.random()*12}s;--x:${(Math.random()-.5)*90}px;--y:${(Math.random()-.5)*140}px;animation-delay:-${Math.random()*10}s`;
+    bb.appendChild(b);
+  }
+
+  /* ---------- Competitors ---------- */
+  const comps = [
+    {n:"Entab CampusCare", cat:["ERP","t-brand"], c:pal[0], pos:"Enterprise ERP for large CBSE schools, 15+ years in market.", plus:["Deep fee accounting","Mature, trusted brand"], minus:["≈ ₹1.5–3L/yr","Rollout up to 2 months","Average mobile UX"]},
+    {n:"Fedena", cat:["ERP","t-brand"], c:pal[0], pos:"Open-source-origin ERP, can be self-hosted.", plus:["Highly customizable","Battle-tested"], minus:["Dated UI, basic app","No native WhatsApp reported"]},
+    {n:"Edunext", cat:["ERP + LMS","t-brand"], c:pal[0], pos:"Cloud K-12 ERP combined with an LMS.", plus:["Strong fee management"], minus:["Limited WhatsApp","Thin board-specific detail"]},
+    {n:"MyClassboard", cat:["ERP","t-brand"], c:pal[0], pos:"Mid-size schools, strong in South India.", plus:["CBSE / State / IB / Cambridge gradebooks"], minus:["Per-student pricing","Generic UX"]},
+    {n:"Teachmint", cat:["Platform","t-sky"], c:pal[1], pos:"Started as a teaching app; free tier, wide reach.", plus:["Brand reach","Free entry plan"], minus:["Focus moved to classroom hardware","Finance and transport depth is secondary"]},
+    {n:"Skolaro", cat:["ERP","t-brand"], c:pal[0], pos:"Small and mid private schools.", plus:["Instalments + auto-dunning","Parent communication"], minus:["No named Indian board support"]},
+    {n:"Meritto (NoPaperForms)", cat:["Admission CRM","t-rose"], c:pal[2], pos:"Admission funnel CRM, mostly for colleges.", plus:["Strong enquiry → application funnel"], minus:["Reported $8k–30k/yr","Not a school ERP"]},
+    {n:"ExtraaEdge · Xale · LeadSquared", cat:["Generic CRM","t-rose"], c:pal[2], pos:"Education and general-purpose lead CRMs.", plus:["Telecalling, lead routing"], minus:["No ERP","Per-user ₹499–5,000/month"]},
+    {n:"Schoolites · Class ON", cat:["AI-first ERP","t-mint"], c:pal[3], pos:"New entrants with WhatsApp AI agents.", plus:["AI admission replies","Result analytics"], minus:["Young and unproven","Claims are self-reported"]},
+  ];
+  $("#compGrid").innerHTML = comps.map(c => `
+    <article class="card comp reveal">
+      <div class="comp-top"><span class="orb" style="--c1:${c.c[0]};--c2:${c.c[1]}"></span><div><h3>${esc(c.n)}</h3><span class="tone ${c.cat[1]}">${c.cat[0]}</span></div></div>
+      <p class="pos">${esc(c.pos)}</p>
+      <ul class="pm">${c.plus.map(x=>`<li class="plus">${esc(x)}</li>`).join("")}${c.minus.map(x=>`<li class="minus">${esc(x)}</li>`).join("")}</ul>
+    </article>`).join("");
+
+  /* ---------- Ranges ---------- */
+  const ranges = [
+    {n:"Budget school ERP", s:"per student / year (Tier-2/3)", min:48, max:144, scale:600, v:"₹48–144", a:"#6FE0BC", b:"var(--mint)"},
+    {n:"Premium school ERP", s:"per student / year", min:100, max:500, scale:600, v:"₹100–500", a:"var(--brand-2)", b:"var(--brand)"},
+    {n:"Admission CRM", s:"per user / month", min:499, max:1500, scale:2000, v:"₹499–1,500", a:"#7CC1FF", b:"var(--sky)"},
+    {n:"Meta CPL · school", s:"Tier-3 → Tier-1 / premium", min:100, max:800, scale:1200, v:"₹100–800", a:"#FF9CBE", b:"var(--rose)"},
+    {n:"School website", s:"agency, one-time (₹ lakh)", min:1.5, max:7.5, scale:10, v:"₹1.5L–7.5L", a:"#FFB39C", b:"var(--coral)"},
+    {n:"WhatsApp message", s:"utility → marketing (₹)", min:0.115, max:0.86, scale:1, v:"₹0.12–0.86", a:"#6FE0BC", b:"var(--mint)"},
+    {n:"Payment gateway", s:"platform fee %", min:0, max:2, scale:3, v:"0% UPI · ~2%", a:"#FFD36B", b:"var(--amber)"},
+  ];
+  $("#ranges").innerHTML = ranges.map(r => `
+    <div class="range-row">
+      <div class="name">${r.n}<small>${r.s}</small></div>
+      <div><div class="track"><div class="fill" style="left:${r.min/r.scale*100}%;width:${(r.max-r.min)/r.scale*100}%;--a:${r.a};--b:${r.b}"></div></div>
+      <div class="scale"><span>0</span><span>${r.scale.toLocaleString("en-IN")}</span></div></div>
+      <div class="val">${r.v}</div>
+    </div>`).join("");
+
+  /* ---------- Feature map ---------- */
+  const stages = ["Enquiry","Contacted","Visit scheduled","Visited","Interaction","Offered","Fee paid","Admitted"];
+  const stageCols = [["#A79DFF","#5B4CF5"],["#8FC6FF","#1E86F0"],["#8FC6FF","#1E86F0"],["#FF9CBE","#E5477E"],["#FF9CBE","#E5477E"],["#FFB39C","#F2704E"],["#FFD36B","#E9A100"],["#6FE0BC","#0FA37A"]];
+  $("#pipeline").innerHTML = stages.map((s,i)=>`<span class="stage" style="--sa:${stageCols[i][0]};--sb:${stageCols[i][1]}">${s}</span>${i<stages.length-1?'<span class="sep">›</span>':''}`).join("");
+  const crmTags = ["Meta Lead Ads webhook","Google lead forms","Website forms","WhatsApp","Walk-ins","IVR / missed call","QR posters","CSV import","Duplicate detection","Round-robin assignment","SLA timers","Follow-up tasks","WhatsApp AI assistant","Online application","Document upload","Entrance test scheduling","Offer letters","1-click → student","Cost per admission","Counsellor leaderboard","Meta CAPI feedback","Seat matrix & waitlist","RTE quota","Sibling linking"];
+  $("#tags-crm").innerHTML = crmTags.map(t=>`<span class="tag">${t}</span>`).join("");
+
+  const groups = [
+    {h:"Public side", c:pal[2], t:["SaaS landing page","3D bubble hero","ROI calculator","Trial signup","Demo booking","SEO blog","Hindi / English","School website builder","Theme gallery","Custom domain + SSL","CBSE mandatory disclosure","schema.org School","Meta Pixel + CAPI","Click-to-WhatsApp"]},
+    {h:"School ERP", c:pal[0], t:["Student profiles","Guardians","APAAR ID","Promotions","TC / bonafide PDFs","Fee structures","Instalments","Concessions","Late fines","UPI / card payments","Dues reminders","Tally export","Attendance (period-wise)","Biometric / RFID","Timetable + clash check","Homework","Exams & grading","Report cards (CBSE/State/HPC)","Payroll basics","Transport + GPS","Library","Inventory","Hostel","Visitor management"]},
+    {h:"Communication", c:pal[3], t:["Notices & circulars","Events calendar","PTM booking","WhatsApp broadcast","SMS (DLT)","Push","Email","Moderated parent–teacher chat","Absent alerts"]},
+    {h:"Roles & apps", c:pal[4], t:["Platform admin","Group admin","Principal","School admin","Accountant","Counsellor","Teacher","Transport manager","Driver","Parent","Student","One web app for every role","Installable on home screen","Works on phone · tablet · laptop","Fine-grained RBAC","Audit log"]},
+    {h:"Platform ops (ours)", c:pal[5], t:["Tenant provisioning","Plan limits","14-day trials","Yearly GST invoices","Usage metering","WhatsApp credit wallet","Feature flags","Audited impersonation","Support desk","Status page"]},
+    {h:"Analytics", c:pal[1], t:["Principal dashboard","Admissions funnel","Fee collection","Attendance trends","Academic performance","Admission forecasting","Campaign ROI"]},
+  ];
+  $("#featureGroups").innerHTML = groups.map(g=>`
+    <div class="card fgroup reveal">
+      <div class="fgroup-head"><span class="orb" style="--c1:${g.c[0]};--c2:${g.c[1]}"></span><h3>${g.h}</h3><span class="muted" style="margin-left:auto">${g.t.length}</span></div>
+      <div class="tags">${g.t.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    </div>`).join("");
+
+  /* ---------- Stack ---------- */
+  const fe = [
+    ["Monorepo","pnpm + Turborepo","","Shared UI, types, generated client"],
+    ["Web + school sites","Next.js","16","App Router, React 19.2, SSR/ISR, host-based tenancy"],
+    ["Portal (web app)","Next.js","16","One responsive PWA for admin, teacher, parent and driver"],
+    ["Styling","Tailwind CSS","v4","CSS-first config, tokens as CSS variables"],
+    ["Components","shadcn/ui + Radix","","Accessible, restyled to bubble theme"],
+    ["3D","React Three Fiber + drei","v9","Landing hero only, lazy-loaded"],
+    ["Motion","Motion","","Spring interactions, reduced-motion aware"],
+    ["Data","TanStack Query + Table","","Server state, large grids"],
+    ["Forms","react-hook-form + zod","","Shared validation schemas"],
+    ["i18n","next-intl","","English + Hindi first"],
+    ["Mobile","PWA (web app) · Serwist","","No native app. Installable, offline cache, web push"],
+    ["Tests","Vitest + Playwright","","Unit + E2E"],
+  ];
+  const be = [
+    ["Runtime","Tokio","",""],
+    ["Web","Axum","0.8.9","tower / tower-http middleware; pin minor"],
+    ["DB access","SQLx","0.8/0.9","Compile-time checked SQL; check version at scaffold"],
+    ["Database","PostgreSQL","17/18","Row-Level Security per tenant"],
+    ["Cache","Valkey","","Cache, rate limits, pub/sub"],
+    ["Jobs","Postgres queue / apalis","","SKIP LOCKED, retries, idempotency"],
+    ["Auth","argon2 + OTP + JWT","","TOTP 2FA for admins"],
+    ["API docs","utoipa","","OpenAPI → TS client"],
+    ["PDF","Typst","","Report cards, receipts, TCs"],
+    ["Search","Postgres FTS → Meilisearch","",""],
+    ["Realtime","WebSockets / SSE","","GPS, chat, live leads"],
+    ["Observability","tracing + OpenTelemetry","","Grafana · Loki · Tempo"],
+  ];
+  const row = ([k,n,v,s]) => `<div class="stack-row"><div class="k">${k}</div><div class="v"><b>${n}</b>${v?`<span class="tone t-brand ver">${v}</span>`:""}${s?`<small>${s}</small>`:""}</div></div>`;
+  $("#fe").innerHTML = fe.map(row).join("");
+  $("#be").innerHTML = be.map(row).join("").replaceAll("t-brand ver","t-coral ver");
+
+  /* ---------- Swatches ---------- */
+  const sw = [
+    {n:"Iris · brand", l:"#5B4CF5", d:"#8B7EFF", c:pal[0], use:"Primary actions, focus, links"},
+    {n:"Sky", l:"#1E86F0", d:"#5AAEFF", c:pal[1], use:"Info, frontend, data"},
+    {n:"Rose", l:"#E5477E", d:"#FF6EA3", c:pal[2], use:"Highlights, required, alerts"},
+    {n:"Mint", l:"#0FA37A", d:"#34D1A2", c:pal[3], use:"Success, paid, admitted"},
+    {n:"Coral", l:"#F2704E", d:"#FF8F6E", c:pal[4], use:"Marketing, warm accents"},
+    {n:"Amber", l:"#E9A100", d:"#FFC53D", c:pal[5], use:"Warnings, pending, dues"},
+  ];
+  $("#swatches").innerHTML = sw.map(s=>`
+    <button class="swatch reveal" data-hex="${s.l}" aria-label="Copy ${s.n} ${s.l}">
+      <div class="sw" style="background:linear-gradient(135deg,${s.c[0]},${s.l})"><span class="orb" style="--c1:${s.c[0]};--c2:${s.c[1]}"></span></div>
+      <div class="info"><b>${s.n}</b><code>${s.l}</code> · <code>${s.d}</code> <span class="muted">dark</span><div class="muted">${s.use}</div><span class="copied" hidden>Copied!</span></div>
+    </button>`).join("");
+  document.querySelectorAll(".swatch").forEach(b=>b.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.hex)}catch(e){}
+    const c=b.querySelector(".copied"); c.hidden=false; setTimeout(()=>c.hidden=true,1200);
+  }));
+
+  /* ---------- Gantt ---------- */
+  const W = 40;
+  const phases = [
+    ["0 · Foundations","Monorepo, CI, auth, tenants, RLS, design system",0,3,"#A79DFF","#5B4CF5"],
+    ["1 · Admission CRM + Website","Sellable MVP for the 2027 season",3,8,"#8FC6FF","#1E86F0"],
+    ["2 · Core ERP","Students, fees, payments, attendance, parent web app",11,8,"#FF9CBE","#E5477E"],
+    ["3 · Academics","Timetable, homework, exams, report cards",19,6,"#FFB39C","#F2704E"],
+    ["4 · Ops modules","Transport + GPS, HR/payroll, library, inventory",25,8,"#FFD36B","#E9A100"],
+    ["5 · Intelligence","WhatsApp AI, CAPI loop, forecasting",33,4,"#6FE0BC","#0FA37A"],
+    ["6 · Hardening","DPDP tooling, pen-test, DR drills, low-end device testing",37,3,"#B9AFFF","#4334D6",true],
+  ];
+  $("#gantt").innerHTML = `<div class="g-scale"><div class="lbl muted" style="font-weight:700">Phase</div><div class="ticks">${[0,5,10,15,20,25,30,35,40].map(w=>`<span>w${w}</span>`).join("")}</div></div>` +
+    phases.map(([n,s,st,d,a,b,on])=>`<div class="g-row"><div class="lbl"><b>${n}</b><span>${s}</span></div>
+      <div class="g-track"><div class="g-bar ${on?'ongoing':''}" style="left:${st/W*100}%;--ga:${a};--gb:${b}" data-w="${d/W*100}">${on?'ongoing →':d+' wks'}</div></div></div>`).join("");
+
+  /* ---------- Decisions ---------- */
+  const decs = [
+    ["Brand name & domain","Replace the 'EduBubble' placeholder everywhere."],
+    ["Launch states / districts","Tier-2/3 focus is confirmed. Which states come first decides the second language after Hindi and the state-board report-card formats."],
+    ["Hosting budget","AWS Mumbai (recommended) or a cheaper VPS to start."],
+    ["Who runs the Meta ads service","In-house marketer or partner agency. This drives Bloom and Campus Pro margins."],
+    ["Pilot schools","2–3 friendly schools to validate against before public launch."],
+  ];
+  const st = JSON.parse(localStorage.getItem("eb-dec") || "{}");
+  $("#decGrid").innerHTML = decs.map(([b,s],i)=>`<label class="card dec reveal"><input type="checkbox" data-i="${i}" ${st[i]?"checked":""}><div><b>${b}</b><span>${s}</span></div></label>`).join("");
+  $("#decGrid").addEventListener("change",e=>{st[e.target.dataset.i]=e.target.checked;localStorage.setItem("eb-dec",JSON.stringify(st))});
+
+  /* ---------- Sources ---------- */
+  const src = {
+    "Tier-2/3 market":[["SchoolThinker – per-student pricing","https://schoolthinker.com/blog/school-erp-pricing-in-india-per-student-cost-analysis-2026"],["EduGradUP – evaluating ERP pricing","https://edugradup.com/blog/how-to-evaluate-school-erp-pricing/"],["WIB – school fees city-wise","https://wibest.in/blog/school-fees-india-guide/"],["EduFund – cost of education","https://www.edufund.in/blog/cost-of-school-education-india/"],["Sotros – CPL by city tier","https://sotrosinfotech.com/blog/meta-ads-cost-per-lead-education-india-southeast-asia-2026/"]],
+    "School ERP pricing":[["Approids","https://www.approids.com/blog/school-erp-pricing-india-2026/"],["Inkwelly","https://inkwelly.com/en/articles/school-erp-per-student-pricing-india"],["Vapstech","https://vapstech.com/how-much-does-school-erp-software-cost-in-india/"],["AOWSM","https://aowsm.in/school-management-software-price-cost-in-india.html"],["Extramarks","https://www.extramarks.com/blogs/schools/school-erp-software-for-indian-schools-complete-guide-2026/"]],
+    "Competitors":[["Vawsum comparison","https://vawsum.com/best-school-management-software-in-india/"],["ProSolutions top 10","https://www.prosolutionserp.com/blog/top-10-school-management-systems-india"],["Edunodex","https://edunodex.in/blog/best-school-management-software-india/"],["Shikshanetra","https://shikshanetra.com/blog/best-school-erp-software-india"],["Teachmint – Capterra","https://capterra.com/p/163105/Teachmint/"],["Class ON","https://classonapp.com/resources/blogs/best-school-erp-software-in-india-2026-complete-guide-for-principals-trustees"],["Schoolites","https://schoolites.com/ai-school-management-software"]],
+    "Admission CRMs":[["Xale","https://www.xale.in/crm-for-schools"],["Meritto – SoftwareFinder","https://softwarefinder.com/crm/meritto"],["ExtraaEdge vs Meritto – Capterra","https://www.capterra.com/compare/184015-250169/ExtraaEdge-vs-Comprehensive-Admission-Suite"],["TeleCRM","https://telecrm.in/blog/crm-for-educational-institutions/"]],
+    "Meta ads & APIs":[["Inqrise – Lead Ads for schools","https://inqrise.in/blog/facebook-lead-ads-education-india-guide/"],["Brand Chanakya","https://brandchanakya.in/school-digital-marketing-cost-in-india/"],["Quvanta","https://www.quvanta.com/blog/meta-ads-cost-india"],["Lead Ads webhooks (Meta)","https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/quickstart/webhooks-integration"],["CAPI CRM integration (Meta)","https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/1-connecting-your-crm-with-lead-ads"]],
+    "WhatsApp, payments, websites":[["WhatsApp pricing (Meta)","https://developers.facebook.com/docs/whatsapp/pricing"],["MyOperator","https://myoperator.com/blog/whatsapp-business-api-pricing-india-2026"],["Razorpay – education","https://razorpay.com/blog/payment-gateway-pricing-for-schools-edtech-ngos-and-government-bodies-in-india/"],["Business Today – UPI MDR","https://www.businesstoday.in/personal-finance/news/story/are-school-college-fee-payments-exempt-from-standard-upi-mdr-heres-the-answer-555734-2026-09-15"],["ColorWhistle – website cost","https://colorwhistle.com/website-cost-features/school-website-cost-india/"]],
+    "Compliance & stack":[["DPDP Rules text","https://dpdpa.dcomply.in/rules/"],["SUMS – DPDP for schools","https://sumsapplication.com/dpdp-rules-2025-explained-for-schools/"],["CBSE APAAR circular","https://www.cbse.gov.in/cbsenew/documents/Circular_Implementation_APAAR_ID_24012025_HINDI.pdf"],["Axum (docs.rs)","https://docs.rs/crate/axum/latest"],["SeaORM 2.0","https://www.sea-ql.org/blog/2026-01-12-sea-orm-2.0/"],["Next.js 16","https://nextjs.org/blog/next-16"],["R3F changelog","https://whatsnew.fyi/product/react-three-fiber"]],
+  };
+  $("#srcGrid").innerHTML = Object.entries(src).map(([h,l])=>`<div class="card src reveal"><h3>${h}</h3><ul>${l.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></div>`).join("");
+
+  /* ---------- Reveal + Gantt animate ---------- */
+  const show = el => { el.classList.add("in"); el.querySelectorAll(".g-bar").forEach(b => b.style.width = b.dataset.w + "%"); };
+  const revealEls = [...document.querySelectorAll(".reveal")];
+  if (!("IntersectionObserver" in window)) revealEls.forEach(show);
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    }), {threshold:0, rootMargin:"0px 0px -8% 0px"});
+    revealEls.forEach(el => el.getBoundingClientRect().top < innerHeight ? show(el) : io.observe(el));
+  }
+  // Safety net: never leave content hidden (print, fast anchor jumps, odd browsers)
+  addEventListener("beforeprint", () => revealEls.forEach(show));
+  addEventListener("hashchange", () => setTimeout(() => revealEls.forEach(el => el.getBoundingClientRect().top < innerHeight && show(el)), 400));
+
+  /* ---------- TOC active ---------- */
+  const links = [...document.querySelectorAll(".toc a")];
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  }), {rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll("main section[id]").forEach(s => so.observe(s));
+})();
+</script>
+</body>
+</html>

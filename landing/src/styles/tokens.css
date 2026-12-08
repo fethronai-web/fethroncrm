@@ -1,0 +1,70 @@
+/* ===========================================================
+   Fethron CRM — design tokens ("Fluffy Meadow")
+   Tailwind v4 reads @theme → utilities like bg-forest-700, text-ink-3, rounded-card.
+   =========================================================== */
+@theme {
+  --font-display: var(--font-brand-src), "Outfit", var(--font-hindi-src), "Baloo 2", system-ui, sans-serif;
+  --font-sans: var(--font-body-src), "Nunito", var(--font-hindi-src), system-ui, sans-serif;
+  --font-brand: var(--font-brand-src), "Outfit", system-ui, sans-serif;
+
+  --color-ink: #1d2419;
+  --color-ink-2: #464c3f;
+  --color-ink-3: #686d5f;
+  --color-surface: #fbfaf5;
+  --color-cloud: #f3f1e8; /* warm paper */
+  --color-mist: #eae7da;
+  --color-line: #dfdbcc;
+
+  --color-forest-50: #e9eedf;
+  --color-forest-100: #d3dfc4;
+  --color-forest-500: #5a8a45;
+  --color-forest-600: #3d6b33;
+  --color-forest-700: #2e5428; /* olive-forest */
+  --color-forest-900: #1b3318;
+
+  --color-lime-100: #eef1d3;
+  --color-lime-300: #d6e07f;
+  --color-lime-400: #bccb4b; /* muted chartreuse */
+  --color-lime-600: #7d8c22;
+  --color-lime-800: #4a5512;
+
+  --color-sky-50: #eef3f3;
+  --color-sky-100: #e0eaee;
+  --color-sky-400: #8db4c9; /* dusty sky */
+  --color-sky-700: #2f5a72;
+
+  --color-butter-100: #f6ebc8;
+  --color-butter-400: #e8c35e;
+  --color-butter-800: #6e5210;
+
+  --color-peach-100: #f5e0d4;
+  --color-peach-400: #e3a083;
+  --color-peach-800: #823a1f;
+
+  --color-berry-100: #f5dfe2;
+  --color-berry-500: #c4506a;
+  --color-berry-800: #8a2a3e;
+
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-field: 14px;
+
+  --shadow-clay: 0 18px 36px -22px rgb(46 84 40 / 0.32), 0 3px 10px -4px rgb(46 84 40 / 0.1),
+    inset 6px 8px 14px rgb(255 255 255 / 0.9), inset -6px -8px 16px rgb(46 84 40 / 0.05);
+  --shadow-soft: 0 10px 24px -16px rgb(46 84 40 / 0.4);
+  --shadow-pop: 0 24px 48px -20px rgb(18 53 26 / 0.35);
+
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  /* Tactile grain — keeps colours from looking flat/plastic. Tiled SVG noise, no image request. */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .12  0 0 0 0 .08  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* Lighter grain for surfaces (cards, buttons, toasts) so they stay clean and readable */
+  --grain-soft: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .12  0 0 0 0 .08  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  /* Marketing site: a little more motion than the portal, still calm. */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 600ms;
+}

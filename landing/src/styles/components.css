@@ -1,0 +1,177 @@
+@layer components {
+  .container-x { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+
+  /* Eyebrow pill with a dot — straight from the reference sites */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px;
+    border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-ink-2);
+    font: 700 0.78rem var(--font-sans); box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-forest-600); }
+
+  /* Buttons: forest pill with a white arrow knob (primary), paper pill (secondary) */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 8px 0 22px;
+    border-radius: var(--radius-pill); font: 600 1rem var(--font-display); letter-spacing: -0.01em;
+    text-decoration: none; white-space: nowrap; cursor: pointer; border: 0;
+    transition: transform var(--dur-base) var(--ease-soft), background var(--dur-base), box-shadow var(--dur-base);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { color: #fff; background: var(--color-forest-700); box-shadow: 0 12px 24px -14px rgb(46 84 40 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.12); }
+  .btn-primary:hover { background: var(--color-forest-600); }
+  .btn-knob { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--color-forest-700); transition: transform var(--dur-base) var(--ease-soft); }
+  .btn:hover .btn-knob { transform: rotate(45deg); }
+  .btn-secondary { padding: 0 22px; color: var(--color-ink); background: rgb(251 250 245 / 0.94); box-shadow: 0 0 0 1px var(--color-line), 0 10px 20px -16px rgb(46 84 40 / 0.5); }
+  .btn-secondary:hover { background: #fff; }
+  .btn-sm { height: 42px; font-size: 0.92rem; padding-left: 18px; }
+  .btn-sm .btn-knob { width: 28px; height: 28px; }
+
+  /* Soft mint cards (reference style) */
+  .tile { border-radius: 24px; background: var(--grain-soft) 0 0 / 180px, #eef1e6; }
+
+  /* Floating product UI card over photography */
+  .float-card { border-radius: 18px; background: rgb(251 250 245 / 0.97); box-shadow: 0 24px 48px -24px rgb(27 51 24 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.6); }
+
+  /* Scroll reveal: one gentle fade-up, triggered once */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity var(--dur-slow) var(--ease-soft), transform var(--dur-slow) var(--ease-soft); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+
+  /* ===== In-view micro-animations (see InView.tsx). Final state = no-JS state. ===== */
+  .anim-ready .anim-bar { transform: scaleY(0.12); transform-origin: bottom; }
+  .anim-ready.in-view .anim-bar { animation: a-bar 0.9s var(--ease-soft) forwards; animation-delay: calc(var(--i, 0) * 70ms); }
+  @keyframes a-bar { to { transform: scaleY(1); } }
+
+  .anim-ready .anim-ring { stroke-dashoffset: 94.2; }
+  .anim-ready.in-view .anim-ring { animation: a-ring 1.4s var(--ease-soft) 0.15s forwards; }
+  @keyframes a-ring { to { stroke-dashoffset: var(--to); } }
+
+  .anim-ready .anim-cell { opacity: 0; transform: scale(0.4); }
+  .anim-ready.in-view .anim-cell { animation: a-cell 0.45s var(--ease-soft) forwards; animation-delay: calc(var(--i, 0) * 35ms); }
+  @keyframes a-cell { to { opacity: 1; transform: none; } }
+
+  .anim-ready .anim-up { opacity: 0; transform: translateY(14px); }
+  .anim-ready.in-view .anim-up { animation: a-up 0.6s var(--ease-soft) forwards; animation-delay: calc(var(--i, 0) * 120ms); }
+  @keyframes a-up { to { opacity: 1; transform: none; } }
+
+  /* Count-up numbers: <span class="anim-count" style="--to:82"> → 0…82 */
+  @property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+  .anim-count { --n: var(--to); counter-reset: n var(--n); }
+  .anim-count::after { content: counter(n); }
+  .anim-ready .anim-count { --n: 0; }
+  .anim-ready.in-view .anim-count { animation: a-count 1.4s var(--ease-soft) forwards; }
+  @keyframes a-count { to { --n: var(--to); } }
+
+  /* Looping "live" bits (gentle) */
+  .anim-ready.in-view .anim-lead { animation: a-lead 6s var(--ease-soft) infinite; }
+  @keyframes a-lead { 0% { opacity: 0; transform: translateY(16px) scale(0.98); } 8%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+  .anim-ready .anim-reply { opacity: 0; }
+  .anim-ready.in-view .anim-reply { animation: a-reply 6s var(--ease-soft) infinite; }
+  @keyframes a-reply { 0%, 22% { opacity: 0; transform: translateY(6px); } 30%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .anim-pulse { position: relative; }
+  .anim-ready.in-view .anim-pulse::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 2px solid var(--color-forest-600); opacity: 0; animation: a-pulse 2s ease-out infinite; }
+  @keyframes a-pulse { 0% { opacity: 0.5; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.35); } }
+
+  /* How-it-works visuals */
+  .anim-ready.in-view .anim-type { animation: a-type 4.5s steps(22) infinite; }
+  @keyframes a-type { 0% { width: 0; } 45%, 100% { width: 22ch; } }
+  .anim-caret { border-right: 2px solid var(--color-ink); animation: a-caret 0.9s step-end infinite; }
+  @keyframes a-caret { 50% { border-color: transparent; } }
+  .anim-ready.in-view .anim-progress { animation: a-progress 3.6s var(--ease-soft) infinite; }
+  @keyframes a-progress { 0% { width: 4%; } 70%, 100% { width: 100%; } }
+  .anim-ready.in-view .anim-feed { animation: a-feed 7.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  @keyframes a-feed { 0%, 26% { transform: translateY(0); } 33%, 59% { transform: translateY(-58px); } 66%, 92% { transform: translateY(-116px); } 100% { transform: translateY(0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-ready * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  /* Hero entrance on load: one calm stagger, CSS only */
+  /* Hero entrance is driven by GSAP (HeroIntro). Until it runs, [data-hero] stays hidden,
+     with a CSS fail-safe that reveals it after 2.5s if JavaScript never arrives. */
+  [data-hero] { opacity: 0; will-change: opacity, transform; animation: hero-failsafe 0.01s linear 2.5s forwards; }
+  @keyframes hero-failsafe { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { [data-hero] { opacity: 1; animation: none; } }
+
+  /* FAQ */
+  .faq summary { list-style: none; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq .faq-icon { transition: transform var(--dur-base) var(--ease-soft); }
+  .faq[open] .faq-icon { transform: rotate(45deg); }
+
+  /* Branch-style tree. Hovering item N fills the trunk from the top through items 1..N-1,
+     then draws item N's branch, one segment after another (index-based delays via --i). */
+  .tree { position: relative; }
+  .tree > li { position: relative; padding-left: 26px; --step: 120ms; }
+  .tree > li:not(:last-child)::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.5px solid #d3cfbe; }
+  .tree > li:not(:last-child)::after {
+    content: ""; position: absolute; left: -0.25px; top: 0; bottom: 0; width: 2px; border-radius: 2px; background: var(--color-forest-600); z-index: 2;
+    transform: scaleY(0); transform-origin: top; transition: transform 160ms linear;
+  }
+  .tree > li:has(~ li:hover)::after,
+  .tree > li:has(~ li:focus-within)::after,
+  .tree > li:has(~ li[data-active="true"])::after { transform: scaleY(1); transition-delay: calc(var(--i, 0) * var(--step)); }
+  .tree-branch { position: absolute; left: -0.75px; top: 0; overflow: visible; pointer-events: none; z-index: 1; }
+  .tree-branch path { fill: none; stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .tree-branch .b-base { stroke: #d3cfbe; }
+  .tree-branch .b-fill { stroke: var(--color-forest-600); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 220ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tree > li:hover .b-fill, .tree > li:focus-within .b-fill, .tree > li[data-active="true"] .b-fill {
+    stroke-dashoffset: 0; transition-delay: calc(var(--i, 0) * var(--step));
+  }
+  /* Support widget (owl launcher + panel). Transform/opacity only, no blur. */
+  .support-panel {
+    transform-origin: bottom right; transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 220ms;
+  }
+  .support-panel[data-open="false"] { opacity: 0; transform: translateY(12px) scale(0.97); visibility: hidden; }
+  .support-panel[data-open="true"] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+  /* Hoot's moods (see OwlMascot). Transform-only, cheap to run. */
+  .owl { overflow: visible; }
+  .owl-figure { transform-box: view-box; transform-origin: 32px 58px; }
+  .owl-eyes { transform-box: fill-box; transform-origin: center; animation: owl-blink 5.5s infinite; }
+  .owl-pupils { transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .owl-wing-l, .owl-wing-r { transform-box: fill-box; }
+  .owl-wing-l { transform-origin: 80% 10%; }
+  .owl-wing-r { transform-origin: 20% 10%; }
+  .owl[data-mood="still"] .owl-eyes { animation: none; }
+  .owl[data-mood="attentive"] .owl-figure { animation: owl-breathe 3.4s ease-in-out infinite; }
+  .owl[data-mood="attentive"] .owl-pupils { transform: translate(-1.8px, -0.9px); }
+  .owl[data-mood="thinking"] .owl-figure { animation: owl-think 1.8s ease-in-out infinite; }
+  .owl[data-mood="thinking"] .owl-pupils { transform: translate(1.4px, -2px); }
+  .owl[data-mood="happy"] .owl-figure { animation: owl-hop 650ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .owl[data-mood="happy"] .owl-pupils { transform: translate(-1.8px, -0.9px); }
+  .owl[data-mood="happy"] .owl-wing-l { animation: owl-wing-l 650ms ease-in-out; }
+  .owl[data-mood="happy"] .owl-wing-r { animation: owl-wing-r 650ms ease-in-out; }
+  @keyframes owl-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+  @keyframes owl-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, 0.985); } }
+  @keyframes owl-think { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+  @keyframes owl-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-6px) scale(1.04); } 70% { transform: translateY(0) scale(1.02, 0.97); } }
+  @keyframes owl-wing-l { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(22deg); } 50% { transform: rotate(6deg); } }
+  @keyframes owl-wing-r { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(-22deg); } 50% { transform: rotate(-6deg); } }
+  .owl-thought { transform-origin: bottom right; transition: opacity 200ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .owl-thought[data-on="false"] { opacity: 0; transform: translateY(4px) scale(0.85); }
+  .typing-dots { display: flex; gap: 4px; }
+  .typing-dots span { width: 6px; height: 6px; border-radius: 99px; background: var(--color-ink-3); animation: typing-dot 1s infinite ease-in-out; }
+  .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typing-dot { 0%, 60%, 100% { opacity: 0.35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .owl-eyes, .owl-figure, .owl-wing-l, .owl-wing-r, .typing-dots span { animation: none !important; }
+    .owl-pupils, .owl-thought { transition: none; }
+    .support-panel { transition: none; }
+  }
+
+  /* Custom select dropdown */
+  .select-list { transform-origin: top; transition: opacity 140ms ease, transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 180ms; }
+  .select-list[data-open="false"] { opacity: 0; transform: translateY(-4px) scale(0.98); visibility: hidden; pointer-events: none; }
+  .select-list[data-open="true"] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+
+  /* Scroll-spy (TocSpy): sections already read stay filled, the current one fills its branch. */
+  .tree[data-spy] > li[data-passed]::after { transform: scaleY(1); transition-delay: 0ms; }
+  .tree[data-spy] > li[data-passed] .b-fill { stroke-dashoffset: 0; transition-delay: 0ms; }
+  .tree[data-spy] > li[data-active="true"] .b-fill { stroke-dashoffset: 0; transition-delay: 120ms; }
+  .tree[data-spy] > li[data-active="true"] > a { color: var(--color-forest-700); background: var(--color-mist); }
+  @media (prefers-reduced-motion: reduce) {
+    .tree > li::after, .tree-branch .b-fill { transition: none !important; }
+  }
+
+}
