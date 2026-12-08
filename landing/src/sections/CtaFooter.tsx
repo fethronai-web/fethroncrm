@@ -13,8 +13,7 @@ const COLUMNS = [
 
 export function CtaFooter() {
   return (
-    // Phone: extra space under the card so the floating support owl never covers footer links.
-    <section className="p-2.5 pb-24 md:p-3">
+    <section className="p-2.5 md:p-3">
       {/* One photo behind CTA + footer on every screen, with a dark fade so the white footer text stays readable. */}
       <div className="relative overflow-hidden rounded-[28px] bg-forest-900 md:rounded-[36px] md:bg-transparent">
         {/* Phone: the photo fills the top (sky behind the CTA, trees and sunset behind the brand) and fades into forest. */}
@@ -52,7 +51,8 @@ export function CtaFooter() {
               </nav>
             ))}
           </footer>
-          <div className="container-x flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-white/20 py-5 text-xs font-semibold text-white/70 md:py-6 md:text-sm">
+          {/* Phone: taller bar with room on the right, so the floating support owl rests here instead of over the links. */}
+          <div className="container-x flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-white/20 pt-5 pr-24 pb-8 text-xs font-semibold text-white/70 md:py-6 md:pr-5 md:text-sm">
             <span>© {new Date().getFullYear()} Fethron. All rights reserved.</span>
             <span>Made in India for Indian schools</span>
           </div>
