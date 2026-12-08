@@ -17,13 +17,18 @@ cd crm     && npm install && npm run dev   # private repo (team access only); mo
 ```
 `npm run preview` gives a production build, which is the fastest way to browse.
 
-## Deploy the landing site to Vercel
-1. New Vercel project from this repo, **Root Directory = `landing`** (framework is auto-detected; `landing/vercel.json` pins functions to Mumbai, `bom1`).
-2. Environment variables (Production):
-   - `NEXT_PUBLIC_CRM_URL`: the portal URL, e.g. `https://app.crm.fethron.com`. **Required**: the production build fails without it.
-   - `NEXT_PUBLIC_SITE_URL`: the landing domain, e.g. `https://crm.fethron.com` (falls back to the Vercel production domain).
-3. Add the custom domain. Only the production deployment is indexable; preview deployments send `noindex` and a disallow-all `robots.txt`.
-4. Before going live: set the real WhatsApp number in `landing/src/lib/site.ts`, and forward `/api/contact` to the CRM (currently logs a masked line only).
+## Deploy the landing site (Cloudflare Workers)
+The landing runs on Cloudflare Workers through the OpenNext adapter, at https://crm.fethron.com (custom domain set in `landing/wrangler.jsonc`). DNS for `fethron.com` is on Cloudflare; the main company site (`fethron.com`, `www`, `aistudio`) stays on Vercel through DNS-only records.
+
+```bash
+cd landing
+NEXT_PUBLIC_SITE_URL=https://crm.fethron.com NEXT_PUBLIC_CRM_URL=https://app.crm.fethron.com SITE_INDEXABLE=true npm run cf:deploy
+```
+- `NEXT_PUBLIC_CRM_URL` (portal URL) is **required** for a production build (`SITE_INDEXABLE=true`); the build fails without it.
+- `SITE_INDEXABLE=true` only for production. Any other build is `noindex` with a disallow-all `robots.txt`.
+- `npm run cf:preview` runs the production build locally in Cloudflare's runtime (workerd).
+- Pages are prerendered and served from Workers static assets (`open-next.config.ts`), which keeps CPU per request low enough for the Workers free plan.
+- Before going live with real schools: set `SAMPLE_LISTINGS = false` in `landing/src/content/schools.ts`, set the real WhatsApp number in `landing/src/lib/site.ts`, and forward `/api/contact` and `/api/school-lead` to the CRM (they currently log a masked line only).
 
 Run `npm run check` in `landing/` (typecheck + lint + build) before pushing.
 

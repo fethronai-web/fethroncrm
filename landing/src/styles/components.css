@@ -161,9 +161,9 @@
   }
 
   /* Custom select dropdown */
-  .select-list { transform-origin: top; transition: opacity 140ms ease, transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 180ms; }
-  .select-list[data-open="false"] { opacity: 0; transform: translateY(-4px) scale(0.98); visibility: hidden; pointer-events: none; }
-  .select-list[data-open="true"] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+  .select-list { transform-origin: top; animation: s-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes s-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+  @media (prefers-reduced-motion: reduce) { .select-list { animation: none; } }
 
   /* Scroll-spy (TocSpy): sections already read stay filled, the current one fills its branch. */
   .tree[data-spy] > li[data-passed]::after { transform: scaleY(1); transition-delay: 0ms; }
@@ -173,5 +173,12 @@
   @media (prefers-reduced-motion: reduce) {
     .tree > li::after, .tree-branch .b-fill { transition: none !important; }
   }
+
+  /* Parent request popup: bottom sheet on phones, centred card on larger screens */
+  .popup-backdrop { animation: p-fade 220ms ease-out both; }
+  .popup-panel { animation: p-rise 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes p-fade { from { opacity: 0; } }
+  @keyframes p-rise { from { opacity: 0; transform: translateY(28px) scale(0.98); } }
+  @media (prefers-reduced-motion: reduce) { .popup-backdrop, .popup-panel { animation: none; } }
 
 }

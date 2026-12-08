@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 const COLUMNS = [
   { title: "Product", links: [{ label: "Features", href: "/features" }, { label: "Pricing", href: "/pricing" }, { label: "FAQ", href: "/faq" }, { label: "Blog", href: "/blog" }] },
-  { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Fethron.com", href: "https://fethron.com" }] },
+  { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Find a school", href: "/schools" }, { label: "Contact", href: "/contact" }, { label: "Fethron.com", href: "https://fethron.com" }] },
   { title: "Trust", links: [{ label: "Security", href: "/security" }, { label: "Privacy policy", href: "/privacy" }, { label: "Terms of service", href: "/terms" }, { label: "Cancellation & refunds", href: "/refund-policy" }] },
 ];
 

@@ -27,7 +27,7 @@ export function Hero() {
             </p>
             <div data-hero className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <CtaButton href={`${site.crmUrl}/admissions`}>Start 14-day free trial</CtaButton>
-              <CtaButton href="/#features" variant="secondary">Take the tour</CtaButton>
+              <CtaButton href="/schools" variant="secondary">Find a school</CtaButton>
             </div>
             <div className="mt-14 translate-y-10 md:mt-16 md:translate-y-14">
               <div data-hero>

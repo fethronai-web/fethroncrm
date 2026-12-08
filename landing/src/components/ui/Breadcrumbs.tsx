@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: string }> }) {
+export function Breadcrumbs({ items, align = "center" }: { items: Array<{ label: string; href?: string }>; align?: "center" | "start" }) {
   return (
     <nav aria-label="Breadcrumb" className="text-sm font-semibold text-ink-3">
-      <ol className="flex flex-wrap items-center justify-center gap-1.5">
+      <ol className={`flex flex-wrap items-center gap-1.5 ${align === "center" ? "justify-center" : "justify-start"}`}>
         {items.map((it, i) => (
           <li key={it.label} className="flex items-center gap-1.5">
             {i > 0 && <span aria-hidden>/</span>}

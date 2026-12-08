@@ -24,3 +24,6 @@ Thumbs.db
 
 # portal lives in its own private repository (fethronai-web/fethroncrm-portal)
 crm/
+
+# Cloudflare CLI login, scoped to this folder (never commit)
+.cloudflare-cli/

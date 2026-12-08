@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // A production deploy without the portal URL would send every "Start free trial" click to localhost.
-if (process.env.VERCEL_ENV === "production" && !process.env.NEXT_PUBLIC_CRM_URL) {
+if (process.env.SITE_INDEXABLE === "true" && !process.env.NEXT_PUBLIC_CRM_URL) {
   throw new Error("NEXT_PUBLIC_CRM_URL is required for production builds (e.g. https://app.crm.fethron.com).");
 }
 
@@ -35,3 +35,8 @@ const config: NextConfig = {
 };
 
 export default config;
+
+// Lets `next dev` use Cloudflare bindings (images, env) locally, like production.
+if (process.env.NODE_ENV === "development") {
+  void import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());
+}
